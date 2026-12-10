@@ -65,6 +65,66 @@ function get_db_rw()
     return $db;
 }
 
+function get_exclude_file_path($home)
+{
+    return rtrim($home, '/') . '/BirdNET-Pi/scripts/disk_check_exclude.txt';
+}
+
+function format_detection_rel_path($date, $comName, $fileName)
+{
+    $safeCom = str_replace([' ', "'"], ['_', ''], (string) $comName);
+    return "{$date}/{$safeCom}/{$fileName}";
+}
+
+function get_excluded_files_map($home)
+{
+    $excludeFile = get_exclude_file_path($home);
+    if (!is_file($excludeFile) || !is_readable($excludeFile)) {
+        return [];
+    }
+    $lines = @file($excludeFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    if ($lines === false) {
+        return [];
+    }
+    $map = [];
+    foreach ($lines as $line) {
+        $trimmed = trim($line);
+        if ($trimmed === '' || $trimmed === '##start' || $trimmed === '##end') {
+            continue;
+        }
+        $map[$trimmed] = true;
+    }
+    return $map;
+}
+
+function set_file_lock_state($home, $fileRelPath, $lock)
+{
+    $excludeFile = get_exclude_file_path($home);
+    $lines = [];
+    if (is_file($excludeFile) && is_readable($excludeFile)) {
+        $raw = @file($excludeFile, FILE_IGNORE_NEW_LINES);
+        if ($raw !== false) {
+            foreach ($raw as $line) {
+                $trimmed = rtrim($line, "\r\n");
+                if ($trimmed === $fileRelPath || $trimmed === ($fileRelPath . '.png')) {
+                    continue;
+                }
+                $lines[] = $trimmed;
+            }
+        }
+    } else {
+        $lines = ['##start', '##end'];
+    }
+
+    if ($lock) {
+        $lines[] = $fileRelPath;
+        $lines[] = $fileRelPath . '.png';
+    }
+
+    $content = implode("\n", $lines) . "\n";
+    return @file_put_contents($excludeFile, $content, LOCK_EX) !== false;
+}
+
 //  Router
 $config = get_config();
 set_timezone();
@@ -217,6 +277,12 @@ function handle_overview()
     ensure_db_ok($stmt);
     $result = $stmt->execute();
     $latest = $result->fetchArray(SQLITE3_ASSOC);
+    if ($latest) {
+        $excludedMap = get_excluded_files_map(get_home());
+        $relPath = format_detection_rel_path($latest['Date'], $latest['Com_Name'], $latest['File_Name']);
+        $latest['Confidence'] = floatval($latest['Confidence']);
+        $latest['is_locked'] = isset($excludedMap[$relPath]);
+    }
 
     // Top species today
     $stmt2 = $db->prepare("SELECT Com_Name, Sci_Name, COUNT(*) as count 
@@ -252,9 +318,79 @@ function handle_detections($method, $id)
     $home = get_home();
     $date = $_GET['date'] ?? date('Y-m-d');
     $species = $_GET['species'] ?? null;
+    $hour = $_GET['hour'] ?? null;
     $min_confidence = floatval($_GET['min_confidence'] ?? 0);
+
+    // Lightweight grouped summary for a date (all species & all hours, no 1500 row cap)
+    if ($id === 'summary') {
+        $where = ['Date = :date'];
+        $params = [':date' => $date];
+        if ($min_confidence > 0) {
+            $where[] = 'Confidence >= :minconf';
+            $params[':minconf'] = $min_confidence;
+        }
+        $whereStr = implode(' AND ', $where);
+
+        $speciesSql = "SELECT Sci_Name, MAX(Com_Name) as Com_Name, COUNT(*) as count,
+                              MAX(Confidence) as max_confidence, MAX(Time) as last_time
+                       FROM detections
+                       WHERE $whereStr
+                       GROUP BY Sci_Name
+                       ORDER BY Com_Name COLLATE NOCASE ASC";
+        $stmtSp = $db->prepare($speciesSql);
+        foreach ($params as $k => $v) {
+            $stmtSp->bindValue($k, $v);
+        }
+        ensure_db_ok($stmtSp);
+        $resSp = $stmtSp->execute();
+        $speciesList = [];
+        $total = 0;
+        while ($row = $resSp->fetchArray(SQLITE3_ASSOC)) {
+            $cnt = (int) $row['count'];
+            $total += $cnt;
+            $speciesList[] = [
+                'Sci_Name' => $row['Sci_Name'],
+                'Com_Name' => $row['Com_Name'],
+                'count' => $cnt,
+                'max_confidence' => floatval($row['max_confidence']),
+                'last_time' => $row['last_time'],
+            ];
+        }
+
+        $hoursSql = "SELECT substr(Time, 1, 2) as hour, COUNT(*) as count,
+                            COUNT(DISTINCT Sci_Name) as species_count
+                     FROM detections
+                     WHERE $whereStr
+                     GROUP BY substr(Time, 1, 2)
+                     ORDER BY hour DESC";
+        $stmtHr = $db->prepare($hoursSql);
+        foreach ($params as $k => $v) {
+            $stmtHr->bindValue($k, $v);
+        }
+        ensure_db_ok($stmtHr);
+        $resHr = $stmtHr->execute();
+        $hoursList = [];
+        while ($row = $resHr->fetchArray(SQLITE3_ASSOC)) {
+            $hoursList[] = [
+                'hour' => $row['hour'],
+                'count' => (int) $row['count'],
+                'species_count' => (int) $row['species_count'],
+            ];
+        }
+
+        json_success([
+            'date' => $date,
+            'total' => $total,
+            'species' => $speciesList,
+            'hours' => $hoursList,
+        ]);
+    }
+
     $limit = intval($_GET['limit'] ?? 1500);
-    $offset = intval($_GET['offset'] ?? 0);
+    if ($limit <= 0) {
+        $limit = 1500;
+    }
+    $offset = max(0, intval($_GET['offset'] ?? 0));
 
     // Unified logic for standard and 'recent' detections
     $where = [];
@@ -268,6 +404,10 @@ function handle_detections($method, $id)
     if ($species) {
         $where[] = "Sci_Name = :species";
         $params[':species'] = $species;
+    }
+    if ($hour !== null && preg_match('/^\d{2}$/', (string) $hour)) {
+        $where[] = "Time LIKE :hour_prefix";
+        $params[':hour_prefix'] = $hour . ':%';
     }
     if ($min_confidence > 0) {
         $where[] = "Confidence >= :minconf";
@@ -287,23 +427,14 @@ function handle_detections($method, $id)
     $stmt->bindValue(':offset', $offset, SQLITE3_INTEGER);
     ensure_db_ok($stmt);
 
-    $excludeFile = rtrim($home, '/') . "/BirdNET-Pi/scripts/disk_check_exclude.txt";
-    $disk_check_exclude_arr = [];
-    if (file_exists($excludeFile)) {
-        $fp = @fopen($excludeFile, 'r');
-        if ($fp) {
-            $disk_check_exclude_arr = explode("\n", fread($fp, filesize($excludeFile)));
-            fclose($fp);
-        }
-    }
+    $excludedMap = get_excluded_files_map($home);
 
     $result = $stmt->execute();
     $detections = [];
     while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
         $row['Confidence'] = floatval($row['Confidence']);
-        $comName = str_replace([' ', "'"], ['_', ''], $row['Com_Name']);
-        $fileRelPath = "{$row['Date']}/{$comName}/{$row['File_Name']}";
-        $row['is_locked'] = in_array($fileRelPath, $disk_check_exclude_arr);
+        $fileRelPath = format_detection_rel_path($row['Date'], $row['Com_Name'], $row['File_Name']);
+        $row['is_locked'] = isset($excludedMap[$fileRelPath]);
         $detections[] = $row;
     }
 
@@ -594,25 +725,16 @@ function handle_recordings($method, $id, $action)
             $stmt->bindValue(':limit', $limit, SQLITE3_INTEGER);
             ensure_db_ok($stmt);
 
-            $excludeFile = rtrim($home, '/') . "/BirdNET-Pi/scripts/disk_check_exclude.txt";
-            $disk_check_exclude_arr = [];
-            if (file_exists($excludeFile)) {
-                $fp = @fopen($excludeFile, 'r');
-                if ($fp) {
-                    $disk_check_exclude_arr = explode("\n", fread($fp, filesize($excludeFile)));
-                    fclose($fp);
-                }
-            }
+            $excludedMap = get_excluded_files_map($home);
 
             $recordings = [];
             $result = $stmt->execute();
             while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
-                $comName = str_replace([' ', "'"], ['_', ''], $row['Com_Name']);
-                $fileRelPath = "{$row['Date']}/{$comName}/{$row['File_Name']}";
+                $fileRelPath = format_detection_rel_path($row['Date'], $row['Com_Name'], $row['File_Name']);
                 $filePath = rtrim($home, '/') . "/BirdSongs/Extracted/By_Date/" . $fileRelPath;
                 $row['Confidence'] = floatval($row['Confidence']);
                 $row['file_exists'] = file_exists($filePath);
-                $row['is_locked'] = in_array($fileRelPath, $disk_check_exclude_arr);
+                $row['is_locked'] = isset($excludedMap[$fileRelPath]);
                 $recordings[] = $row;
             }
 
@@ -712,39 +834,16 @@ function handle_recordings($method, $id, $action)
                 }
             } elseif ($action === 'lock' || isset($body['locked'])) {
                 // Toggle lock
-                $lock = $body['locked'] ?? true;
+                $lock = filter_var($body['locked'] ?? true, FILTER_VALIDATE_BOOLEAN);
                 $stmt = $db->prepare("SELECT Date, Com_Name FROM detections WHERE File_Name = :fn LIMIT 1");
                 $stmt->bindValue(':fn', $fileName);
                 $row = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
                 if (!$row)
                     json_error('File non trovato', 404);
 
-                $comName = str_replace([' ', "'"], ['_', ''], $row['Com_Name']);
-                $fileRelPath = "{$row['Date']}/{$comName}/{$fileName}";
-                $excludeFile = rtrim($home, '/') . "/BirdNET-Pi/scripts/disk_check_exclude.txt";
-
-                if (!file_exists($excludeFile)) {
-                    file_put_contents($excludeFile, "##start\n##end\n");
-                }
-
-                if ($lock) {
-                    $myfile = fopen($excludeFile, "a");
-                    if ($myfile) {
-                        fwrite($myfile, $fileRelPath . "\n");
-                        fwrite($myfile, $fileRelPath . ".png\n");
-                        fclose($myfile);
-                    } else {
-                        json_error('Unable to open exclude file', 500);
-                    }
-                } else {
-                    $lines = file($excludeFile);
-                    $resultStr = '';
-                    foreach ($lines as $line) {
-                        if (stripos($line, $fileRelPath) === false && stripos($line, $fileRelPath . ".png") === false) {
-                            $resultStr .= $line;
-                        }
-                    }
-                    file_put_contents($excludeFile, $resultStr);
+                $fileRelPath = format_detection_rel_path($row['Date'], $row['Com_Name'], $fileName);
+                if (!set_file_lock_state($home, $fileRelPath, $lock)) {
+                    json_error('Unable to update exclude file', 500);
                 }
 
                 json_success(['locked' => $lock]);
@@ -789,42 +888,38 @@ function handle_charts($type)
             $speciesByHour[] = ['hour' => $row['hour'], 'species_count' => (int) $row['species_count']];
         }
 
-        // Top species for the day
+        // All species for the day (ordered by count DESC)
         $stmt3 = $db->prepare("SELECT Com_Name, Sci_Name, COUNT(*) as count, MAX(Confidence) as max_conf
                                FROM detections WHERE Date = :date 
-                               GROUP BY Sci_Name ORDER BY count DESC LIMIT 20");
+                               GROUP BY Sci_Name ORDER BY count DESC");
         $stmt3->bindValue(':date', $date);
-        $topSpecies = [];
+        $allDaySpecies = [];
         $r3 = $stmt3->execute();
         while ($row = $r3->fetchArray(SQLITE3_ASSOC)) {
             $row['count'] = (int) $row['count'];
             $row['max_conf'] = floatval($row['max_conf']);
-            $topSpecies[] = $row;
+            $allDaySpecies[] = $row;
         }
+        $topSpecies = array_slice($allDaySpecies, 0, 20);
 
         // Total
         $stmt4 = $db->prepare("SELECT COUNT(*) as total FROM detections WHERE Date = :date");
         $stmt4->bindValue(':date', $date);
         $total = $stmt4->execute()->fetchArray(SQLITE3_ASSOC)['total'];
 
-        // Heatmap Matrix: Counts per species per hour (only for the top species)
+        // Heatmap Matrix: Counts per species per hour (all species detected on the day)
         $speciesHourlyCounts = [];
-        if (count($topSpecies) > 0) {
-            $topNames = array_map(function ($sp) {
-                return "'" . SQLite3::escapeString($sp['Sci_Name']) . "'";
-            }, $topSpecies);
-            $inClause = implode(',', $topNames);
+        if (count($allDaySpecies) > 0) {
             $stmt5 = $db->prepare("SELECT Sci_Name, Com_Name, SUBSTR(Time, 1, 2) as hour, COUNT(*) as count 
                                    FROM detections 
-                                   WHERE Date = :date AND Sci_Name IN ($inClause)
+                                   WHERE Date = :date
                                    GROUP BY Sci_Name, hour 
                                    ORDER BY Sci_Name, hour");
             $stmt5->bindValue(':date', $date);
             $r5 = $stmt5->execute();
 
-            // Initialize empty map for each top species
-            foreach ($topSpecies as $sp) {
-                // Initialize array of 24 hours with 0 counts
+            // Initialize empty map for every species of the day
+            foreach ($allDaySpecies as $sp) {
                 $speciesHourlyCounts[$sp['Sci_Name']] = [
                     'Com_Name' => $sp['Com_Name'],
                     'Sci_Name' => $sp['Sci_Name'],
