@@ -88,20 +88,45 @@ def extract_detection(file: ParseFileName, detection: Detection):
     return new_file
 
 
+_DB_VOC_SCHEMA_CHECKED = False
+
+
+def _ensure_vocalization_columns(con):
+    global _DB_VOC_SCHEMA_CHECKED
+    if _DB_VOC_SCHEMA_CHECKED:
+        return
+    cur = con.cursor()
+    cols = {row[1] for row in cur.execute("PRAGMA table_info(detections)").fetchall()}
+    changed = False
+    if 'Vocalization' not in cols:
+        cur.execute("ALTER TABLE detections ADD COLUMN Vocalization VARCHAR(20) DEFAULT NULL")
+        changed = True
+    if 'Voc_Confidence' not in cols:
+        cur.execute("ALTER TABLE detections ADD COLUMN Voc_Confidence FLOAT DEFAULT NULL")
+        changed = True
+    if changed:
+        cur.execute('CREATE INDEX IF NOT EXISTS "detections_Vocalization" ON "detections" ("Vocalization")')
+        cur.execute('CREATE INDEX IF NOT EXISTS "detections_Date_Vocalization" ON "detections" ("Date", "Vocalization")')
+        con.commit()
+    _DB_VOC_SCHEMA_CHECKED = True
+
+
 def write_to_db(file: ParseFileName, detection: Detection):
     conf = get_settings()
     # Connect to SQLite Database
     for attempt_number in range(3):
         try:
             con = sqlite3.connect(DB_PATH)
+            _ensure_vocalization_columns(con)
             cur = con.cursor()
-            cur.execute("INSERT INTO detections VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                        (detection.date, detection.time, detection.scientific_name, detection.common_name, detection.confidence,
-                         conf['LATITUDE'], conf['LONGITUDE'], conf['CONFIDENCE'], str(detection.week), conf['SENSITIVITY'],
-                         conf['OVERLAP'], os.path.basename(detection.file_name_extr)))
-            # (Date, Time, Sci_Name, Com_Name, str(score),
-            # Lat, Lon, Cutoff, Week, Sens,
-            # Overlap, File_Name))
+            cur.execute(
+                "INSERT INTO detections "
+                "(Date, Time, Sci_Name, Com_Name, Confidence, Lat, Lon, Cutoff, Week, Sens, Overlap, File_Name, Vocalization, Voc_Confidence) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (detection.date, detection.time, detection.scientific_name, detection.common_name, detection.confidence,
+                 conf['LATITUDE'], conf['LONGITUDE'], conf['CONFIDENCE'], str(detection.week), conf['SENSITIVITY'],
+                 conf['OVERLAP'], os.path.basename(detection.file_name_extr),
+                 detection.vocalization, detection.voc_confidence))
 
             con.commit()
             con.close()

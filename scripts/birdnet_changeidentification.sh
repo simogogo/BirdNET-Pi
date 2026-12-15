@@ -137,7 +137,11 @@ fi
 NEWNAME_sciname_sql="${NEWNAME_sciname//\'/\'\'}"
 NEWNAME_comname_sql="${NEWNAME_comname//\'/\'\'}"
 NEWNAME_filename_sql="${NEWNAME_filename//\'/\'\'}"
-SQL_UPDATE="UPDATE $DETECTIONS_TABLE SET Sci_Name = '$NEWNAME_sciname_sql', Com_Name = '$NEWNAME_comname_sql', Confidence = '0', File_Name = '$NEWNAME_filename_sql' WHERE File_Name = '$OLDNAME_sql'"
+VOC_CLEAR=""
+if sqlite3 "$DB_FILE" "PRAGMA table_info($DETECTIONS_TABLE);" | grep -q '|Vocalization|'; then
+    VOC_CLEAR=", Vocalization = NULL, Voc_Confidence = NULL"
+fi
+SQL_UPDATE="UPDATE $DETECTIONS_TABLE SET Sci_Name = '$NEWNAME_sciname_sql', Com_Name = '$NEWNAME_comname_sql', Confidence = '0', File_Name = '$NEWNAME_filename_sql'${VOC_CLEAR} WHERE File_Name = '$OLDNAME_sql'"
 if [ -n "$OLD_SCI_NAME" ]; then SQL_UPDATE="$SQL_UPDATE AND Sci_Name = '$OLD_SCI_NAME_sql'"; fi
 if [ -n "$DATE" ]; then SQL_UPDATE="$SQL_UPDATE AND Date = '$DATE_sql'"; fi
 if [ -n "$TIME" ]; then SQL_UPDATE="$SQL_UPDATE AND Time = '$TIME_sql'"; fi

@@ -6,7 +6,8 @@ from tzlocal import get_localzone
 
 
 class Detection:
-    def __init__(self, file_date, start_time, stop_time, scientific_name, common_name, confidence):
+    def __init__(self, file_date, start_time, stop_time, scientific_name, common_name, confidence,
+                 vocalization=None, voc_confidence=None):
         self.start = float(start_time)
         self.stop = float(stop_time)
         self.datetime = file_date + datetime.timedelta(seconds=self.start)
@@ -21,9 +22,12 @@ class Detection:
         self.common_name = common_name
         self.common_name_safe = self.common_name.replace("'", "").replace(" ", "_")
         self.file_name_extr = None
+        self.vocalization = vocalization
+        self.voc_confidence = round(float(voc_confidence), 4) if voc_confidence is not None else None
 
     def __str__(self):
-        return f'Detection({self.species}, {self.common_name}, {self.confidence}, {self.iso8601})'
+        voc = f', voc={self.vocalization}' if self.vocalization else ''
+        return f'Detection({self.species}, {self.common_name}, {self.confidence}{voc}, {self.iso8601})'
 
 
 class ParseFileName:

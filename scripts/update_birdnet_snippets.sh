@@ -78,6 +78,14 @@ if ! grep -E '^DATA_MODEL_VERSION=' /etc/birdnet/birdnet.conf &>/dev/null;then
     echo "DATA_MODEL_VERSION=1" >> /etc/birdnet/birdnet.conf
 fi
 
+if ! grep -E '^WP_VOCALIZATION_ENABLED=' /etc/birdnet/birdnet.conf &>/dev/null;then
+    echo "WP_VOCALIZATION_ENABLED=0" >> /etc/birdnet/birdnet.conf
+fi
+
+if ! grep -E '^WP_VOC_MIN_CONF=' /etc/birdnet/birdnet.conf &>/dev/null;then
+    echo "WP_VOC_MIN_CONF=0.65" >> /etc/birdnet/birdnet.conf
+fi
+
 if ! grep -E '^BIRDNET_USER=' /etc/birdnet/birdnet.conf &>/dev/null;then
   echo "## BIRDNET_USER is for scripts to easily find where BirdNET-Pi is installed" >> /etc/birdnet/birdnet.conf
   echo "## DO NOT EDIT!" >> /etc/birdnet/birdnet.conf
@@ -275,6 +283,14 @@ if [ -L $HOME/BirdNET-Pi/model/labels.txt ]; then
   sudo_with_user install_language_label.sh
 fi
 
+# Ensure Vocalization / Voc_Confidence columns exist on existing databases before indexing
+if ! sudo_with_user sqlite3 "$HOME/BirdNET-Pi/scripts/birds.db" "PRAGMA table_info(detections);" | grep -q '|Vocalization|'; then
+  sudo_with_user sqlite3 "$HOME/BirdNET-Pi/scripts/birds.db" "ALTER TABLE detections ADD COLUMN Vocalization VARCHAR(20) DEFAULT NULL;"
+fi
+if ! sudo_with_user sqlite3 "$HOME/BirdNET-Pi/scripts/birds.db" "PRAGMA table_info(detections);" | grep -q '|Voc_Confidence|'; then
+  sudo_with_user sqlite3 "$HOME/BirdNET-Pi/scripts/birds.db" "ALTER TABLE detections ADD COLUMN Voc_Confidence FLOAT DEFAULT NULL;"
+fi
+
 sudo_with_user sqlite3 $HOME/BirdNET-Pi/scripts/birds.db << EOF
 
 CREATE INDEX IF NOT EXISTS "detections_Com_Name" ON "detections" ("Com_Name");
@@ -282,6 +298,8 @@ CREATE INDEX IF NOT EXISTS "detections_Sci_Name" ON "detections" ("Sci_Name");
 CREATE INDEX IF NOT EXISTS "detections_Sciname_Date" ON "detections" ("Sci_Name", "Date");
 CREATE INDEX IF NOT EXISTS "detections_Sciname_Date_Confidence" ON "detections" ("Sci_Name", "Date", "Confidence");
 CREATE INDEX IF NOT EXISTS "detections_Date_Time" ON "detections" ("Date" DESC, "Time" DESC);
+CREATE INDEX IF NOT EXISTS "detections_Vocalization" ON "detections" ("Vocalization");
+CREATE INDEX IF NOT EXISTS "detections_Date_Vocalization" ON "detections" ("Date", "Vocalization");
 
 CREATE TABLE IF NOT EXISTS weather (
   Date DATE,

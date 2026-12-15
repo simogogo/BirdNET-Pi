@@ -1,0 +1,5617 @@
+{
+  "vocalizations": [
+    "Song",
+    "Flight Call",
+    "Call"
+  ],
+  "num_species": 388,
+  "val_metrics": {
+    "overall_acc": 0.7212074264724256,
+    "acc_3way": 0.6708528843499862,
+    "acc_song": 0.8263135946622185,
+    "acc_flight_call": 0.6273892511805712,
+    "acc_call": 0.6807074147099241,
+    "macro_acc": 0.7114700868509046,
+    "cov_60": 0.8533446612858892,
+    "sel_acc_60": 0.7626354319180088,
+    "cov_70": 0.7446712811414578,
+    "sel_acc_70": 0.7924901848931244,
+    "cov_80": 0.6255278742597267,
+    "sel_acc_80": 0.8281867934326689
+  },
+  "species": [
+    {
+      "species_id": 0,
+      "scientific_name": "Acanthis flammea",
+      "common_name_it": "Organetto",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 1,
+      "scientific_name": "Acrocephalus agricola",
+      "common_name_it": "Cannaiola di Jerdon",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 2,
+      "scientific_name": "Acrocephalus arundinaceus",
+      "common_name_it": "Cannareccione",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 3,
+      "scientific_name": "Acrocephalus dumetorum",
+      "common_name_it": "Cannaiola di Blyth",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 4,
+      "scientific_name": "Acrocephalus melanopogon",
+      "common_name_it": "Forapaglie castagnolo",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 5,
+      "scientific_name": "Acrocephalus palustris",
+      "common_name_it": "Cannaiola verdognola",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 6,
+      "scientific_name": "Acrocephalus schoenobaenus",
+      "common_name_it": "Forapaglie comune",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 7,
+      "scientific_name": "Acrocephalus scirpaceus",
+      "common_name_it": "Cannaiola comune",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 8,
+      "scientific_name": "Actitis hypoleucos",
+      "common_name_it": "Piro piro piccolo",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 9,
+      "scientific_name": "Actitis macularius",
+      "common_name_it": "Piro piro macchiato",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 10,
+      "scientific_name": "Aegithalos caudatus",
+      "common_name_it": "Codibugnolo",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 11,
+      "scientific_name": "Aegolius funereus",
+      "common_name_it": "Civetta capogrosso",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 12,
+      "scientific_name": "Aix galericulata",
+      "common_name_it": "Anatra mandarina",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 13,
+      "scientific_name": "Alauda arvensis",
+      "common_name_it": "Allodola",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 14,
+      "scientific_name": "Alaudala rufescens",
+      "common_name_it": "Calandrina",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 15,
+      "scientific_name": "Alcedo atthis",
+      "common_name_it": "Martin pescatore",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 16,
+      "scientific_name": "Alectoris chukar",
+      "common_name_it": "Coturnice orientale",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 17,
+      "scientific_name": "Alectoris rufa",
+      "common_name_it": "Pernice rossa",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 18,
+      "scientific_name": "Alopochen aegyptiaca",
+      "common_name_it": "Oca egiziana",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 19,
+      "scientific_name": "Amandava amandava",
+      "common_name_it": "Bengalino comune",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 20,
+      "scientific_name": "Anarhynchus alexandrinus",
+      "common_name_it": "Fratino",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 21,
+      "scientific_name": "Anarhynchus leschenaultii",
+      "common_name_it": "Corriere di Leschenault",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 22,
+      "scientific_name": "Anarhynchus mongolus",
+      "common_name_it": "Corriere mongolo",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 23,
+      "scientific_name": "Anas acuta",
+      "common_name_it": "Codone",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 24,
+      "scientific_name": "Anas crecca",
+      "common_name_it": "Alzavola",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 25,
+      "scientific_name": "Anas platyrhynchos",
+      "common_name_it": "Germano reale",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 26,
+      "scientific_name": "Anser albifrons",
+      "common_name_it": "Oca lombardella",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 27,
+      "scientific_name": "Anser anser",
+      "common_name_it": "Oca selvatica",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 28,
+      "scientific_name": "Anser brachyrhynchus",
+      "common_name_it": "Oca zamperosee",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 29,
+      "scientific_name": "Anser caerulescens",
+      "common_name_it": "Oca delle nevi",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 30,
+      "scientific_name": "Anser fabalis",
+      "common_name_it": "Oca granaiola della taiga",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 31,
+      "scientific_name": "Anthus campestris",
+      "common_name_it": "Calandro",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 32,
+      "scientific_name": "Anthus cervinus",
+      "common_name_it": "Pispola golarossa",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 33,
+      "scientific_name": "Anthus godlewskii",
+      "common_name_it": "Calandro di Blyth",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 34,
+      "scientific_name": "Anthus hodgsoni",
+      "common_name_it": "Prispolone indiano",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 35,
+      "scientific_name": "Anthus petrosus",
+      "common_name_it": "Spioncello marino",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 36,
+      "scientific_name": "Anthus pratensis",
+      "common_name_it": "Pispola",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 37,
+      "scientific_name": "Anthus richardi",
+      "common_name_it": "Calandro maggiore",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 38,
+      "scientific_name": "Anthus rubescens",
+      "common_name_it": "Spioncello del Pacifico",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 39,
+      "scientific_name": "Anthus spinoletta",
+      "common_name_it": "Spioncello",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 40,
+      "scientific_name": "Anthus trivialis",
+      "common_name_it": "Prispolone",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 41,
+      "scientific_name": "Apus affinis",
+      "common_name_it": "Rondone indiano",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 42,
+      "scientific_name": "Apus apus",
+      "common_name_it": "Rondone comune",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 43,
+      "scientific_name": "Apus pallidus",
+      "common_name_it": "Rondone pallido",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 44,
+      "scientific_name": "Ardea alba",
+      "common_name_it": "Airone bianco maggiore",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 45,
+      "scientific_name": "Ardea cinerea",
+      "common_name_it": "Airone cenerino",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 46,
+      "scientific_name": "Ardea ibis",
+      "common_name_it": "Airone guardabuoi",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 47,
+      "scientific_name": "Ardea purpurea",
+      "common_name_it": "Airone rosso",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 48,
+      "scientific_name": "Ardeola ralloides",
+      "common_name_it": "Sgarza ciuffetto",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 49,
+      "scientific_name": "Arenaria interpres",
+      "common_name_it": "Voltapietre",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 50,
+      "scientific_name": "Asio flammeus",
+      "common_name_it": "Gufo di palude",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 51,
+      "scientific_name": "Asio otus",
+      "common_name_it": "Gufo comune",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 52,
+      "scientific_name": "Astur gentilis",
+      "common_name_it": "Astore",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 53,
+      "scientific_name": "Athene noctua",
+      "common_name_it": "Civetta",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 54,
+      "scientific_name": "Aythya ferina",
+      "common_name_it": "Moriglione",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 55,
+      "scientific_name": "Aythya fuligula",
+      "common_name_it": "Moretta",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 56,
+      "scientific_name": "Bartramia longicauda",
+      "common_name_it": "Piro piro codalunga",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 57,
+      "scientific_name": "Bombycilla garrulus",
+      "common_name_it": "Beccofrusone",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 58,
+      "scientific_name": "Botaurus minutus",
+      "common_name_it": "Tarabusino",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 59,
+      "scientific_name": "Botaurus stellaris",
+      "common_name_it": "Tarabuso",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 60,
+      "scientific_name": "Branta bernicla",
+      "common_name_it": "Oca colombaccio",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 61,
+      "scientific_name": "Branta canadensis",
+      "common_name_it": "Oca canadese maggiore",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 62,
+      "scientific_name": "Branta leucopsis",
+      "common_name_it": "Oca facciabianca",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 63,
+      "scientific_name": "Bubo bubo",
+      "common_name_it": "Gufo reale",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 64,
+      "scientific_name": "Bucanetes githagineus",
+      "common_name_it": "Trombettiere",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 65,
+      "scientific_name": "Bucephala clangula",
+      "common_name_it": "Quattrocchi",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 66,
+      "scientific_name": "Burhinus oedicnemus",
+      "common_name_it": "Occhione",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 67,
+      "scientific_name": "Buteo buteo",
+      "common_name_it": "Poiana",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 68,
+      "scientific_name": "Calandrella brachydactyla",
+      "common_name_it": "Calandrella",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 69,
+      "scientific_name": "Calcarius lapponicus",
+      "common_name_it": "Zigolo della Lapponia",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 70,
+      "scientific_name": "Calidris alba",
+      "common_name_it": "Piovanello tridattilo",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 71,
+      "scientific_name": "Calidris alpina",
+      "common_name_it": "Piovanello pancianera",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 72,
+      "scientific_name": "Calidris bairdii",
+      "common_name_it": "Gambecchio di Baird",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 73,
+      "scientific_name": "Calidris canutus",
+      "common_name_it": "Piovanello maggiore",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 74,
+      "scientific_name": "Calidris falcinellus",
+      "common_name_it": "Gambecchio frullino",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 75,
+      "scientific_name": "Calidris ferruginea",
+      "common_name_it": "Piovanello comune",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 76,
+      "scientific_name": "Calidris fuscicollis",
+      "common_name_it": "Gambecchio di Bonaparte",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 77,
+      "scientific_name": "Calidris melanotos",
+      "common_name_it": "Piovanello pettorale",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 78,
+      "scientific_name": "Calidris minuta",
+      "common_name_it": "Gambecchio comune",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 79,
+      "scientific_name": "Calidris minutilla",
+      "common_name_it": "Gambecchio americano",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 80,
+      "scientific_name": "Calidris temminckii",
+      "common_name_it": "Gambecchio nano",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 81,
+      "scientific_name": "Calliope calliope",
+      "common_name_it": "Calliope",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 82,
+      "scientific_name": "Calonectris borealis",
+      "common_name_it": "Berta boreale",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 83,
+      "scientific_name": "Caprimulgus europaeus",
+      "common_name_it": "Succiacapre",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 84,
+      "scientific_name": "Carduelis carduelis",
+      "common_name_it": "Cardellino",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 85,
+      "scientific_name": "Carduelis citrinella",
+      "common_name_it": "Venturone alpino",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 86,
+      "scientific_name": "Carpodacus erythrinus",
+      "common_name_it": "Ciuffolotto scarlatto",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 87,
+      "scientific_name": "Catharus guttatus",
+      "common_name_it": "Tordo di Pallas",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 88,
+      "scientific_name": "Catharus minimus",
+      "common_name_it": "Tordo di Baird",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 89,
+      "scientific_name": "Catharus ustulatus",
+      "common_name_it": "Tordo di Swainson",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 90,
+      "scientific_name": "Cecropis daurica",
+      "common_name_it": "Rondine rossiccia orientale",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 91,
+      "scientific_name": "Cercotrichas galactotes",
+      "common_name_it": "Usignolo d'Africa",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 92,
+      "scientific_name": "Certhia brachydactyla",
+      "common_name_it": "Rampichino comune",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 93,
+      "scientific_name": "Certhia familiaris",
+      "common_name_it": "Rampichino alpestre",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 94,
+      "scientific_name": "Ceryle rudis",
+      "common_name_it": "Martin pescatore bianconero",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 95,
+      "scientific_name": "Cettia cetti",
+      "common_name_it": "Usignolo di fiume",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 96,
+      "scientific_name": "Charadrius hiaticula",
+      "common_name_it": "Corriere grosso",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 97,
+      "scientific_name": "Chersophilus duponti",
+      "common_name_it": "Allodola di Dupont",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 98,
+      "scientific_name": "Chlidonias hybrida",
+      "common_name_it": "Mignattino piombato",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 99,
+      "scientific_name": "Chlidonias leucopterus",
+      "common_name_it": "Mignattino alibianche",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 100,
+      "scientific_name": "Chlidonias niger",
+      "common_name_it": "Mignattino comune",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 101,
+      "scientific_name": "Chloris chloris",
+      "common_name_it": "Verdone",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 102,
+      "scientific_name": "Chroicocephalus genei",
+      "common_name_it": "Gabbiano roseo",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 103,
+      "scientific_name": "Chroicocephalus ridibundus",
+      "common_name_it": "Gabbiano comune",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 104,
+      "scientific_name": "Ciconia ciconia",
+      "common_name_it": "Cicogna bianca",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 105,
+      "scientific_name": "Cinclus cinclus",
+      "common_name_it": "Merlo acquaiolo",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 106,
+      "scientific_name": "Circaetus gallicus",
+      "common_name_it": "Biancone",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 107,
+      "scientific_name": "Circus aeruginosus",
+      "common_name_it": "Falco di palude",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 108,
+      "scientific_name": "Cisticola juncidis",
+      "common_name_it": "Beccamoschino",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 109,
+      "scientific_name": "Clamator glandarius",
+      "common_name_it": "Cuculo dal ciuffo",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 110,
+      "scientific_name": "Clangula hyemalis",
+      "common_name_it": "Moretta codona",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 111,
+      "scientific_name": "Coccothraustes coccothraustes",
+      "common_name_it": "Frosone",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 112,
+      "scientific_name": "Coccyzus americanus",
+      "common_name_it": "Cuculo americano",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 113,
+      "scientific_name": "Colinus virginianus",
+      "common_name_it": "Colino della Virginia",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 114,
+      "scientific_name": "Coloeus monedula",
+      "common_name_it": "Taccola",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 115,
+      "scientific_name": "Columba livia",
+      "common_name_it": "Piccione selvatico",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 116,
+      "scientific_name": "Columba oenas",
+      "common_name_it": "Colombella",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 117,
+      "scientific_name": "Columba palumbus",
+      "common_name_it": "Colombaccio",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 118,
+      "scientific_name": "Corvus corax",
+      "common_name_it": "Corvo imperiale",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 119,
+      "scientific_name": "Corvus cornix",
+      "common_name_it": "Cornacchia grigia",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 120,
+      "scientific_name": "Corvus corone",
+      "common_name_it": "Cornacchia nera",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 121,
+      "scientific_name": "Corvus frugilegus",
+      "common_name_it": "Corvo comune",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 122,
+      "scientific_name": "Corvus ruficollis",
+      "common_name_it": "Corvo collobruno",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 123,
+      "scientific_name": "Coturnix coturnix",
+      "common_name_it": "Quaglia",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 124,
+      "scientific_name": "Crex crex",
+      "common_name_it": "Re di quaglie",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 125,
+      "scientific_name": "Cuculus canorus",
+      "common_name_it": "Cuculo",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 126,
+      "scientific_name": "Curruca cantillans",
+      "common_name_it": "Sterpazzolina orientale",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 127,
+      "scientific_name": "Curruca communis",
+      "common_name_it": "Sterpazzola",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 128,
+      "scientific_name": "Curruca conspicillata",
+      "common_name_it": "Sterpazzola della Sardegna",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 129,
+      "scientific_name": "Curruca crassirostris",
+      "common_name_it": "Bigia grossa orientale",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 130,
+      "scientific_name": "Curruca curruca",
+      "common_name_it": "Bigiarella",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 131,
+      "scientific_name": "Curruca melanocephala",
+      "common_name_it": "Occhiocotto",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 132,
+      "scientific_name": "Curruca melanothorax",
+      "common_name_it": "Occhiocotto di Cipro",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 133,
+      "scientific_name": "Curruca mystacea",
+      "common_name_it": "Occhiocotto di Ménétries",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 134,
+      "scientific_name": "Curruca nisoria",
+      "common_name_it": "Bigia padovana",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 135,
+      "scientific_name": "Curruca sarda",
+      "common_name_it": "Magnanina sarda",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 136,
+      "scientific_name": "Curruca subalpina",
+      "common_name_it": "Sterpazzolina di Moltoni",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 137,
+      "scientific_name": "Curruca undata",
+      "common_name_it": "Magnanina comune",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 138,
+      "scientific_name": "Cyanistes caeruleus",
+      "common_name_it": "Cinciarella",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 139,
+      "scientific_name": "Cyanistes teneriffae",
+      "common_name_it": "Cinciarella algerina",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 140,
+      "scientific_name": "Cygnus columbianus",
+      "common_name_it": "Cigno minore",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 141,
+      "scientific_name": "Cygnus cygnus",
+      "common_name_it": "Cigno selvatico",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 142,
+      "scientific_name": "Cygnus olor",
+      "common_name_it": "Cigno reale",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 143,
+      "scientific_name": "Delichon urbicum",
+      "common_name_it": "Balestruccio",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 144,
+      "scientific_name": "Dendrocopos major",
+      "common_name_it": "Picchio rosso maggiore",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 145,
+      "scientific_name": "Dendrocoptes medius",
+      "common_name_it": "Picchio rosso mezzano",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 146,
+      "scientific_name": "Dolichonyx oryzivorus",
+      "common_name_it": "bobolink",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 147,
+      "scientific_name": "Dryobates minor",
+      "common_name_it": "Picchio rosso minore",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 148,
+      "scientific_name": "Dryocopus martius",
+      "common_name_it": "Picchio nero",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 149,
+      "scientific_name": "Egretta garzetta",
+      "common_name_it": "Garzetta",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 150,
+      "scientific_name": "Emberiza caesia",
+      "common_name_it": "Ortolano grigio",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 151,
+      "scientific_name": "Emberiza calandra",
+      "common_name_it": "Strillozzo",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 152,
+      "scientific_name": "Emberiza cia",
+      "common_name_it": "Zigolo muciatto",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 153,
+      "scientific_name": "Emberiza cirlus",
+      "common_name_it": "Zigolo nero",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 154,
+      "scientific_name": "Emberiza citrinella",
+      "common_name_it": "Zigolo giallo",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 155,
+      "scientific_name": "Emberiza hortulana",
+      "common_name_it": "Ortolano",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 156,
+      "scientific_name": "Emberiza leucocephalos",
+      "common_name_it": "Zigolo golarossa",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 157,
+      "scientific_name": "Eremophila alpestris",
+      "common_name_it": "Allodola golagialla",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 158,
+      "scientific_name": "Erithacus rubecula",
+      "common_name_it": "Pettirosso",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 159,
+      "scientific_name": "Eudromias morinellus",
+      "common_name_it": "Piviere tortolino",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 160,
+      "scientific_name": "Falco naumanni",
+      "common_name_it": "Grillaio",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 161,
+      "scientific_name": "Falco peregrinus",
+      "common_name_it": "Falco pellegrino",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 162,
+      "scientific_name": "Falco subbuteo",
+      "common_name_it": "Lodolaio",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 163,
+      "scientific_name": "Falco tinnunculus",
+      "common_name_it": "Gheppio",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 164,
+      "scientific_name": "Ficedula albicollis",
+      "common_name_it": "Balia dal collare",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 165,
+      "scientific_name": "Ficedula hypoleuca",
+      "common_name_it": "Balia nera",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 166,
+      "scientific_name": "Ficedula mugimaki",
+      "common_name_it": "Pigliamosche mugimaki",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 167,
+      "scientific_name": "Ficedula parva",
+      "common_name_it": "Pigliamosche pettirosso",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 168,
+      "scientific_name": "Francolinus francolinus",
+      "common_name_it": "Francolino",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 169,
+      "scientific_name": "Fringilla coelebs",
+      "common_name_it": "Fringuello",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 170,
+      "scientific_name": "Fringilla montifringilla",
+      "common_name_it": "Peppola",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 171,
+      "scientific_name": "Fulica atra",
+      "common_name_it": "Folaga",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 172,
+      "scientific_name": "Galerida cristata",
+      "common_name_it": "Cappellaccia",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 173,
+      "scientific_name": "Gallinago gallinago",
+      "common_name_it": "Beccaccino",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 174,
+      "scientific_name": "Gallinula chloropus",
+      "common_name_it": "Gallinella d'acqua",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 175,
+      "scientific_name": "Garrulus glandarius",
+      "common_name_it": "Ghiandaia",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 176,
+      "scientific_name": "Gavia arctica",
+      "common_name_it": "Strolaga mezzana",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 177,
+      "scientific_name": "Gavia immer",
+      "common_name_it": "Strolaga maggiore",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 178,
+      "scientific_name": "Gavia stellata",
+      "common_name_it": "Strolaga minore",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 179,
+      "scientific_name": "Gelochelidon nilotica",
+      "common_name_it": "Sterna zampenere",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 180,
+      "scientific_name": "Glareola pratincola",
+      "common_name_it": "Pernice di mare",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 181,
+      "scientific_name": "Glaucidium passerinum",
+      "common_name_it": "Civetta nana",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 182,
+      "scientific_name": "Grus grus",
+      "common_name_it": "Gru",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 183,
+      "scientific_name": "Grus virgo",
+      "common_name_it": "Damigella della Numidia",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 184,
+      "scientific_name": "Haematopus ostralegus",
+      "common_name_it": "Beccaccia di mare",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 185,
+      "scientific_name": "Haliaeetus albicilla",
+      "common_name_it": "Aquila di mare",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 186,
+      "scientific_name": "Himantopus himantopus",
+      "common_name_it": "Cavaliere d'Italia",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 187,
+      "scientific_name": "Hippolais icterina",
+      "common_name_it": "Canapino maggiore",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 188,
+      "scientific_name": "Hippolais polyglotta",
+      "common_name_it": "Canapino comune",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 189,
+      "scientific_name": "Hirundo rustica",
+      "common_name_it": "Rondine",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 190,
+      "scientific_name": "Hydrobates pelagicus",
+      "common_name_it": "Uccello delle tempeste",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 191,
+      "scientific_name": "Hydrocoloeus minutus",
+      "common_name_it": "Gabbianello",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 192,
+      "scientific_name": "Hydroprogne caspia",
+      "common_name_it": "Sterna maggiore",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 193,
+      "scientific_name": "Ichthyaetus audouinii",
+      "common_name_it": "Gabbiano corso",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 194,
+      "scientific_name": "Ichthyaetus melanocephalus",
+      "common_name_it": "Gabbiano corallino",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 195,
+      "scientific_name": "Iduna caligata",
+      "common_name_it": "Canapino asiatico",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 196,
+      "scientific_name": "Iduna opaca",
+      "common_name_it": "Canapino pallido occidentale",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 197,
+      "scientific_name": "Iduna pallida",
+      "common_name_it": "Canapino pallido orientale",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 198,
+      "scientific_name": "Jynx torquilla",
+      "common_name_it": "Torcicollo",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 199,
+      "scientific_name": "Lagopus muta",
+      "common_name_it": "Pernice bianca",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 200,
+      "scientific_name": "Lanius collurio",
+      "common_name_it": "Averla piccola",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 201,
+      "scientific_name": "Lanius excubitor",
+      "common_name_it": "Averla maggiore",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 202,
+      "scientific_name": "Lanius meridionalis",
+      "common_name_it": "Averla meridionale",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 203,
+      "scientific_name": "Lanius phoenicuroides",
+      "common_name_it": "Averla codirossa",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 204,
+      "scientific_name": "Lanius senator",
+      "common_name_it": "Averla capirossa",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 205,
+      "scientific_name": "Larus argentatus",
+      "common_name_it": "Gabbiano reale nordico",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 206,
+      "scientific_name": "Larus cachinnans",
+      "common_name_it": "Gabbiano reale pontico",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 207,
+      "scientific_name": "Larus canus",
+      "common_name_it": "Gavina",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 208,
+      "scientific_name": "Larus delawarensis",
+      "common_name_it": "Gavina americana",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 209,
+      "scientific_name": "Larus fuscus",
+      "common_name_it": "Zafferano",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 210,
+      "scientific_name": "Larus marinus",
+      "common_name_it": "Mugnaiaccio",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 211,
+      "scientific_name": "Larus michahellis",
+      "common_name_it": "Gabbiano reale",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 212,
+      "scientific_name": "Leucophaeus atricilla",
+      "common_name_it": "Gabbiano sghignazzante",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 213,
+      "scientific_name": "Limosa lapponica",
+      "common_name_it": "Pittima minore",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 214,
+      "scientific_name": "Limosa limosa",
+      "common_name_it": "Pittima reale",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 215,
+      "scientific_name": "Linaria cannabina",
+      "common_name_it": "Fanello",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 216,
+      "scientific_name": "Linaria flavirostris",
+      "common_name_it": "Fanello nordico",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 217,
+      "scientific_name": "Locustella luscinioides",
+      "common_name_it": "Salciaiola",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 218,
+      "scientific_name": "Locustella naevia",
+      "common_name_it": "Forapaglie macchiettato",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 219,
+      "scientific_name": "Lophophanes cristatus",
+      "common_name_it": "Cincia dal ciuffo",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 220,
+      "scientific_name": "Loxia curvirostra",
+      "common_name_it": "Crociere comune",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 221,
+      "scientific_name": "Loxia leucoptera",
+      "common_name_it": "Crociere fasciato",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 222,
+      "scientific_name": "Loxia pytyopsittacus",
+      "common_name_it": "Crociere delle pinete",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 223,
+      "scientific_name": "Lullula arborea",
+      "common_name_it": "Tottavilla",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 224,
+      "scientific_name": "Luscinia luscinia",
+      "common_name_it": "Usignolo maggiore",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 225,
+      "scientific_name": "Luscinia megarhynchos",
+      "common_name_it": "Usignolo",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 226,
+      "scientific_name": "Luscinia svecica",
+      "common_name_it": "Pettazzurro",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 227,
+      "scientific_name": "Lymnocryptes minimus",
+      "common_name_it": "Frullino",
+      "valid_mask": [
+        1,
+        1,
+        0
+      ],
+      "vocalizations": [
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 228,
+      "scientific_name": "Lyrurus tetrix",
+      "common_name_it": "Fagiano di monte",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 229,
+      "scientific_name": "Mareca americana",
+      "common_name_it": "Fischione americano",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 230,
+      "scientific_name": "Mareca penelope",
+      "common_name_it": "Fischione",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 231,
+      "scientific_name": "Mareca strepera",
+      "common_name_it": "Canapiglia",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 232,
+      "scientific_name": "Melanitta nigra",
+      "common_name_it": "Orchetto marino",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 233,
+      "scientific_name": "Melanocorypha bimaculata",
+      "common_name_it": "Calandra asiatica",
+      "valid_mask": [
+        1,
+        1,
+        0
+      ],
+      "vocalizations": [
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 234,
+      "scientific_name": "Melanocorypha calandra",
+      "common_name_it": "Calandra",
+      "valid_mask": [
+        1,
+        1,
+        0
+      ],
+      "vocalizations": [
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 235,
+      "scientific_name": "Melophus melanocephalus",
+      "common_name_it": "Zigolo capinero",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 236,
+      "scientific_name": "Mergus merganser",
+      "common_name_it": "Smergo maggiore",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 237,
+      "scientific_name": "Mergus serrator",
+      "common_name_it": "Smergo minore",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 238,
+      "scientific_name": "Merops apiaster",
+      "common_name_it": "Gruccione",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 239,
+      "scientific_name": "Merops persicus",
+      "common_name_it": "Gruccione egiziano",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 240,
+      "scientific_name": "Milvus migrans",
+      "common_name_it": "Nibbio bruno",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 241,
+      "scientific_name": "Milvus milvus",
+      "common_name_it": "Nibbio reale",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 242,
+      "scientific_name": "Monticola saxatilis",
+      "common_name_it": "Codirossone",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 243,
+      "scientific_name": "Monticola solitarius",
+      "common_name_it": "Passero solitario",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 244,
+      "scientific_name": "Montifringilla nivalis",
+      "common_name_it": "Fringuello alpino",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 245,
+      "scientific_name": "Motacilla alba",
+      "common_name_it": "Ballerina bianca",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 246,
+      "scientific_name": "Motacilla cinerea",
+      "common_name_it": "Ballerina gialla",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 247,
+      "scientific_name": "Motacilla citreola",
+      "common_name_it": "Cutrettola testagialla orientale",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 248,
+      "scientific_name": "Motacilla flava",
+      "common_name_it": "Cutrettola",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 249,
+      "scientific_name": "Muscicapa striata",
+      "common_name_it": "Pigliamosche",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 250,
+      "scientific_name": "Myiopsitta monachus",
+      "common_name_it": "Parrocchetto monaco",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 251,
+      "scientific_name": "Nannus troglodytes",
+      "common_name_it": "Scricciolo",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 252,
+      "scientific_name": "Nucifraga caryocatactes",
+      "common_name_it": "Nocciolaia",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 253,
+      "scientific_name": "Numenius arquata",
+      "common_name_it": "Chiurlo maggiore",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 254,
+      "scientific_name": "Numenius phaeopus",
+      "common_name_it": "Chiurlo piccolo",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 255,
+      "scientific_name": "Nycticorax nycticorax",
+      "common_name_it": "Nitticora",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 256,
+      "scientific_name": "Oenanthe deserti",
+      "common_name_it": "Monachella del deserto",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 257,
+      "scientific_name": "Oenanthe hispanica",
+      "common_name_it": "Monachella occidentale",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 258,
+      "scientific_name": "Oenanthe isabellina",
+      "common_name_it": "Culbianco isabellino",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 259,
+      "scientific_name": "Oenanthe leucura",
+      "common_name_it": "Monachella nera",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 260,
+      "scientific_name": "Oenanthe oenanthe",
+      "common_name_it": "Culbianco",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 261,
+      "scientific_name": "Oenanthe pleschanka",
+      "common_name_it": "Monachella dorsonero",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 262,
+      "scientific_name": "Oriolus oriolus",
+      "common_name_it": "Rigogolo",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 263,
+      "scientific_name": "Otus scops",
+      "common_name_it": "Assiolo",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 264,
+      "scientific_name": "Pandion haliaetus",
+      "common_name_it": "Falco pescatore",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 265,
+      "scientific_name": "Panurus biarmicus",
+      "common_name_it": "Basettino",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 266,
+      "scientific_name": "Parus major",
+      "common_name_it": "Cinciallegra",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 267,
+      "scientific_name": "Passer domesticus",
+      "common_name_it": "Passera oltremontana",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 268,
+      "scientific_name": "Passer hispaniolensis",
+      "common_name_it": "Passera sarda",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 269,
+      "scientific_name": "Passer italiae",
+      "common_name_it": "Passera d'Italia",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 270,
+      "scientific_name": "Passer montanus",
+      "common_name_it": "Passera mattugia",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 271,
+      "scientific_name": "Pastor roseus",
+      "common_name_it": "Storno roseo",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 272,
+      "scientific_name": "Perdix perdix",
+      "common_name_it": "Starna",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 273,
+      "scientific_name": "Periparus ater",
+      "common_name_it": "Cincia mora",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 274,
+      "scientific_name": "Pernis apivorus",
+      "common_name_it": "Falco pecchiaiolo",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 275,
+      "scientific_name": "Petronia petronia",
+      "common_name_it": "Passera lagia",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 276,
+      "scientific_name": "Phalaropus fulicarius",
+      "common_name_it": "Falaropo beccolargo",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 277,
+      "scientific_name": "Phalaropus lobatus",
+      "common_name_it": "Falaropo beccosottile",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 278,
+      "scientific_name": "Phasianus colchicus",
+      "common_name_it": "Fagiano comune",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 279,
+      "scientific_name": "Phoenicopterus roseus",
+      "common_name_it": "Fenicottero",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 280,
+      "scientific_name": "Phoenicurus moussieri",
+      "common_name_it": "Codirosso algerino",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 281,
+      "scientific_name": "Phoenicurus ochruros",
+      "common_name_it": "Codirosso spazzacamino",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 282,
+      "scientific_name": "Phoenicurus phoenicurus",
+      "common_name_it": "Codirosso comune",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 283,
+      "scientific_name": "Phylloscopus bonelli",
+      "common_name_it": "Luì bianco",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 284,
+      "scientific_name": "Phylloscopus borealis",
+      "common_name_it": "Luì boreale",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 285,
+      "scientific_name": "Phylloscopus collybita",
+      "common_name_it": "Luì piccolo",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 286,
+      "scientific_name": "Phylloscopus fuscatus",
+      "common_name_it": "Luì scuro",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 287,
+      "scientific_name": "Phylloscopus humei",
+      "common_name_it": "Luì di Hume",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 288,
+      "scientific_name": "Phylloscopus ibericus",
+      "common_name_it": "Luì iberico",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 289,
+      "scientific_name": "Phylloscopus inornatus",
+      "common_name_it": "Luì forestiero",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 290,
+      "scientific_name": "Phylloscopus orientalis",
+      "common_name_it": "Luì bianco orientale",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 291,
+      "scientific_name": "Phylloscopus proregulus",
+      "common_name_it": "Luì di Pallas",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 292,
+      "scientific_name": "Phylloscopus schwarzi",
+      "common_name_it": "Luì di Radde",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 293,
+      "scientific_name": "Phylloscopus sibilatrix",
+      "common_name_it": "Luì verde",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 294,
+      "scientific_name": "Phylloscopus trochiloides",
+      "common_name_it": "Luì verdastro",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 295,
+      "scientific_name": "Phylloscopus trochilus",
+      "common_name_it": "Luì grosso",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 296,
+      "scientific_name": "Pica pica",
+      "common_name_it": "Gazza",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 297,
+      "scientific_name": "Picus canus",
+      "common_name_it": "Picchio cenerino",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 298,
+      "scientific_name": "Picus viridis",
+      "common_name_it": "Picchio verde",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 299,
+      "scientific_name": "Pinicola enucleator",
+      "common_name_it": "Ciuffolotto delle pinete",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 300,
+      "scientific_name": "Plectrophenax nivalis",
+      "common_name_it": "Zigolo delle nevi",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 301,
+      "scientific_name": "Plegadis falcinellus",
+      "common_name_it": "Mignattaio",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 302,
+      "scientific_name": "Pluvialis apricaria",
+      "common_name_it": "Piviere dorato",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 303,
+      "scientific_name": "Pluvialis dominica",
+      "common_name_it": "Piviere americano",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 304,
+      "scientific_name": "Pluvialis fulva",
+      "common_name_it": "Piviere orientale",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 305,
+      "scientific_name": "Pluvialis squatarola",
+      "common_name_it": "Pivieressa",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 306,
+      "scientific_name": "Podiceps auritus",
+      "common_name_it": "Svasso cornuto",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 307,
+      "scientific_name": "Podiceps cristatus",
+      "common_name_it": "Svasso maggiore",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 308,
+      "scientific_name": "Podiceps grisegena",
+      "common_name_it": "Svasso collorosso",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 309,
+      "scientific_name": "Podiceps nigricollis",
+      "common_name_it": "Svasso piccolo",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 310,
+      "scientific_name": "Poecile montanus",
+      "common_name_it": "Cincia alpestre",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 311,
+      "scientific_name": "Poecile palustris",
+      "common_name_it": "Cincia bigia",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 312,
+      "scientific_name": "Porphyrio martinica",
+      "common_name_it": "Pollo sultano della Martinica",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 313,
+      "scientific_name": "Porzana porzana",
+      "common_name_it": "Voltolino",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 314,
+      "scientific_name": "Prunella collaris",
+      "common_name_it": "Sordone",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 315,
+      "scientific_name": "Prunella modularis",
+      "common_name_it": "Passera scopaiola",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 316,
+      "scientific_name": "Psittacula krameri",
+      "common_name_it": "Parrocchetto dal collare",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 317,
+      "scientific_name": "Pterocles alchata",
+      "common_name_it": "Grandule",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 318,
+      "scientific_name": "Ptyonoprogne rupestris",
+      "common_name_it": "Rondine montana",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 319,
+      "scientific_name": "Pyrrhocorax graculus",
+      "common_name_it": "Gracchio alpino",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 320,
+      "scientific_name": "Pyrrhocorax pyrrhocorax",
+      "common_name_it": "Gracchio corallino",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 321,
+      "scientific_name": "Pyrrhula pyrrhula",
+      "common_name_it": "Ciuffolotto",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 322,
+      "scientific_name": "Rallus aquaticus",
+      "common_name_it": "Porciglione",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 323,
+      "scientific_name": "Recurvirostra avosetta",
+      "common_name_it": "Avocetta",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 324,
+      "scientific_name": "Regulus ignicapilla",
+      "common_name_it": "Fiorrancino",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 325,
+      "scientific_name": "Regulus regulus",
+      "common_name_it": "Regolo",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 326,
+      "scientific_name": "Remiz pendulinus",
+      "common_name_it": "Pendolino",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 327,
+      "scientific_name": "Riparia riparia",
+      "common_name_it": "Topino",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 328,
+      "scientific_name": "Saxicola caprata",
+      "common_name_it": "Saltimpalo bianco e nero",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 329,
+      "scientific_name": "Saxicola maurus",
+      "common_name_it": "Saltimpalo siberiano",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 330,
+      "scientific_name": "Saxicola rubetra",
+      "common_name_it": "Stiaccino",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 331,
+      "scientific_name": "Saxicola rubicola",
+      "common_name_it": "Saltimpalo",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 332,
+      "scientific_name": "Schoeniclus pallasi",
+      "common_name_it": "Migliarino di Pallas",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 333,
+      "scientific_name": "Schoeniclus pusillus",
+      "common_name_it": "Zigolo minore",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 334,
+      "scientific_name": "Schoeniclus rusticus",
+      "common_name_it": "Zigolo boschereccio",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 335,
+      "scientific_name": "Schoeniclus schoeniclus",
+      "common_name_it": "Migliarino di palude",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 336,
+      "scientific_name": "Scolopax rusticola",
+      "common_name_it": "Beccaccia",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 337,
+      "scientific_name": "Serinus serinus",
+      "common_name_it": "Verzellino",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 338,
+      "scientific_name": "Sitta europaea",
+      "common_name_it": "Picchio muratore",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 339,
+      "scientific_name": "Somateria mollissima",
+      "common_name_it": "Edredone",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 340,
+      "scientific_name": "Spatula clypeata",
+      "common_name_it": "Mestolone",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 341,
+      "scientific_name": "Spatula querquedula",
+      "common_name_it": "Marzaiola",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 342,
+      "scientific_name": "Spilopelia senegalensis",
+      "common_name_it": "Tortora delle palme",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 343,
+      "scientific_name": "Spinus spinus",
+      "common_name_it": "Lucherino",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 344,
+      "scientific_name": "Stercorarius longicaudus",
+      "common_name_it": "Labbo codalunga",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 345,
+      "scientific_name": "Stercorarius parasiticus",
+      "common_name_it": "Labbo",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 346,
+      "scientific_name": "Sterna dougallii",
+      "common_name_it": "Sterna di Dougall",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 347,
+      "scientific_name": "Sterna hirundo",
+      "common_name_it": "Sterna comune",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 348,
+      "scientific_name": "Sterna paradisaea",
+      "common_name_it": "Sterna codalunga",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 349,
+      "scientific_name": "Sternula albifrons",
+      "common_name_it": "Fraticello",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 350,
+      "scientific_name": "Streptopelia decaocto",
+      "common_name_it": "Tortora dal collare",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 351,
+      "scientific_name": "Strix aluco",
+      "common_name_it": "Allocco",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 352,
+      "scientific_name": "Strix uralensis",
+      "common_name_it": "Allocco degli Urali",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 353,
+      "scientific_name": "Sturnus unicolor",
+      "common_name_it": "Storno nero",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 354,
+      "scientific_name": "Sturnus vulgaris",
+      "common_name_it": "Storno",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 355,
+      "scientific_name": "Suthora webbiana",
+      "common_name_it": "Panuro di Webb",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 356,
+      "scientific_name": "Sylvia atricapilla",
+      "common_name_it": "Capinera",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 357,
+      "scientific_name": "Sylvia borin",
+      "common_name_it": "Beccafico",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 358,
+      "scientific_name": "Tachybaptus ruficollis",
+      "common_name_it": "Tuffetto",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 359,
+      "scientific_name": "Tachymarptis melba",
+      "common_name_it": "Rondone maggiore",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 360,
+      "scientific_name": "Tadorna ferruginea",
+      "common_name_it": "Casarca",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 361,
+      "scientific_name": "Tadorna tadorna",
+      "common_name_it": "Volpoca",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 362,
+      "scientific_name": "Tarsiger cyanurus",
+      "common_name_it": "Codazzurro",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 363,
+      "scientific_name": "Tetrao urogallus",
+      "common_name_it": "Gallo cedrone",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 364,
+      "scientific_name": "Tetrastes bonasia",
+      "common_name_it": "Francolino di monte",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 365,
+      "scientific_name": "Thalasseus sandvicensis",
+      "common_name_it": "Beccapesci",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 366,
+      "scientific_name": "Thinornis dubius",
+      "common_name_it": "Corriere piccolo",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 367,
+      "scientific_name": "Tringa erythropus",
+      "common_name_it": "Totano moro",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 368,
+      "scientific_name": "Tringa flavipes",
+      "common_name_it": "Totano zampegialle minore",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 369,
+      "scientific_name": "Tringa glareola",
+      "common_name_it": "Piro piro boschereccio",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 370,
+      "scientific_name": "Tringa nebularia",
+      "common_name_it": "Pantana",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 371,
+      "scientific_name": "Tringa ochropus",
+      "common_name_it": "Piro piro culbianco",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 372,
+      "scientific_name": "Tringa semipalmata",
+      "common_name_it": "totano semipalmato",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 373,
+      "scientific_name": "Tringa stagnatilis",
+      "common_name_it": "Albastrello",
+      "valid_mask": [
+        0,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call"
+      ]
+    },
+    {
+      "species_id": 374,
+      "scientific_name": "Tringa totanus",
+      "common_name_it": "Pettegola",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 375,
+      "scientific_name": "Turdus iliacus",
+      "common_name_it": "Tordo sassello",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 376,
+      "scientific_name": "Turdus merula",
+      "common_name_it": "Merlo",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 377,
+      "scientific_name": "Turdus obscurus",
+      "common_name_it": "Tordo oscuro",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 378,
+      "scientific_name": "Turdus philomelos",
+      "common_name_it": "Tordo bottaccio",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 379,
+      "scientific_name": "Turdus pilaris",
+      "common_name_it": "Cesena",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 380,
+      "scientific_name": "Turdus torquatus",
+      "common_name_it": "Merlo dal collare",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 381,
+      "scientific_name": "Turdus viscivorus",
+      "common_name_it": "Tordela",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 382,
+      "scientific_name": "Tyto alba",
+      "common_name_it": "Barbagianni",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 383,
+      "scientific_name": "Upupa epops",
+      "common_name_it": "Upupa",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 384,
+      "scientific_name": "Vanellus vanellus",
+      "common_name_it": "Pavoncella",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 385,
+      "scientific_name": "Xenus cinereus",
+      "common_name_it": "Piro piro del Terek",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 386,
+      "scientific_name": "Zapornia parva",
+      "common_name_it": "Schiribilla",
+      "valid_mask": [
+        1,
+        0,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "song"
+      ]
+    },
+    {
+      "species_id": 387,
+      "scientific_name": "Zapornia pusilla",
+      "common_name_it": "Schiribilla grigiata",
+      "valid_mask": [
+        1,
+        1,
+        1
+      ],
+      "vocalizations": [
+        "call",
+        "flight_call",
+        "song"
+      ]
+    }
+  ]
+}

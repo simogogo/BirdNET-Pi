@@ -72,20 +72,27 @@ def analyzeAudioData(chunks, overlap, lat, lon, week):
     predicted_species_list = model.get_species_list()
 
     # Parse every chunk
+    chunk_vocs = []
     for chunk in chunks:
         p = model.predict(chunk)
         log.debug("PPPPP: %s", p)
         detections.append(p)
+        chunk_vocs.append(dict(getattr(model, 'last_vocalizations', {})))
 
     labeled = {}
+    voc_by_slot = {}
     pred_start = 0.0
-    for p in filter_humans(detections, total_classes=len(model.labels)):
+    for p, voc_map in zip(filter_humans(detections, total_classes=len(model.labels)), chunk_vocs):
         # Save timestamp and result
         pred_end = pred_start + model.chunk_duration
-        labeled[str(pred_start) + ';' + str(pred_end)] = p
+        slot_key = str(pred_start) + ';' + str(pred_end)
+        labeled[slot_key] = p
+        if voc_map and not (len(p) == 1 and p[0][0] == 'Human_Human'):
+            voc_by_slot[slot_key] = voc_map
 
         pred_start = pred_end - overlap
 
+    model._last_analysis_vocalizations = voc_by_slot
     log.info('DONE! Time %.2f SECONDS', time.time() - start)
     return labeled, predicted_species_list
 
@@ -95,6 +102,8 @@ def filter_humans(predictions, total_classes=None):
         return []
     conf = get_settings()
     priv_thresh = conf.getfloat('PRIVACY_THRESHOLD')
+    if priv_thresh <= 0:
+        return [p[:10] for p in predictions]
     if total_classes is not None:
         num_classes = total_classes
     else:
@@ -169,8 +178,10 @@ def run_analysis(file):
     # Process audio data and get detections
     raw_detections, predicted_species_list = analyzeAudioData(audio_data, conf.getfloat('OVERLAP'), conf.getfloat('LATITUDE'),
                                                               conf.getfloat('LONGITUDE'), file.week)
+    voc_by_slot = getattr(model, '_last_analysis_vocalizations', {})
     confident_detections = []
     for time_slot, entries in raw_detections.items():
+        slot_vocs = voc_by_slot.get(time_slot, {})
         sci_name, confidence = entries[0]
         log.info('%s-(%s_%s, %s)', time_slot, sci_name, names.get(sci_name, sci_name), confidence)
         for sci_name, confidence in entries:
@@ -191,6 +202,8 @@ def run_analysis(file):
                 ):
                     log.warning("Excluded as below Species Occurrence Frequency Threshold: %s %s", sci_name, com_name)
                 else:
+                    voc_info = slot_vocs.get(sci_name)
+                    voc_label, voc_conf = voc_info if voc_info is not None else (None, None)
                     d = Detection(
                         file.file_date,
                         time_slot.split(';')[0],
@@ -198,6 +211,8 @@ def run_analysis(file):
                         sci_name,
                         com_name,
                         confidence,
+                        vocalization=voc_label,
+                        voc_confidence=voc_conf,
                     )
                     confident_detections.append(d)
     return confident_detections

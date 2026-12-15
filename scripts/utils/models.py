@@ -1,3 +1,4 @@
+import json
 import logging
 import math
 import operator
@@ -267,8 +268,85 @@ class BirdNetV3(BirdNet):
         else:
             self._output_layer_idx = output_details[self._output_layer]['index']
 
+        emb_outputs = [o for o in output_details if int(o['shape'][-1]) != len(self.labels)]
+        self._embed_layer_idx = emb_outputs[0]['index'] if emb_outputs else None
+
         self._mdata_model = self._set_meta_model()
         self._sensitivity = max(0.5, min(1.0 - (sens - 1.0), 1.5))
+
+        self.last_vocalizations = {}
+        self._voc_ort = None
+        self._voc_species_map = {}
+        self._voc_keys = ('song', 'flight_call', 'call')
+        self._voc_min_conf = 0.65
+        self._det_conf_floor = 0.25
+        self._init_vocalization_head(conf)
+
+    def _init_vocalization_head(self, conf):
+        enabled_raw = str(conf.get('WP_VOCALIZATION_ENABLED', '0') or '0').strip().lower()
+        if enabled_raw not in ('1', 'true', 'yes', 'on'):
+            return
+        if self._embed_layer_idx is None:
+            log.warning('WP vocalization head disabled: V3.0 backbone does not expose embedding tensor.')
+            return
+        if ort is None:
+            log.warning('WP vocalization head disabled: onnxruntime is not installed.')
+            return
+
+        onnx_path = os.path.join(MODEL_PATH, 'wp_vocalization_head.onnx')
+        meta_path = os.path.join(MODEL_PATH, 'wp_vocalization_species.json')
+        if not os.path.isfile(onnx_path) or not os.path.isfile(meta_path):
+            log.warning('WP vocalization head assets missing in %s; vocalization tagging disabled.', MODEL_PATH)
+            return
+
+        try:
+            self._voc_min_conf = max(0.35, min(0.95, float(conf.get('WP_VOC_MIN_CONF', '0.65') or '0.65')))
+        except ValueError:
+            self._voc_min_conf = 0.65
+        try:
+            self._det_conf_floor = max(0.15, float(conf.get('CONFIDENCE', '0.7') or '0.7') * 0.8)
+        except ValueError:
+            self._det_conf_floor = 0.25
+
+        with open(meta_path, encoding='utf-8') as f:
+            meta = json.load(f)
+        for sp in meta.get('species', []):
+            mask = np.array(sp['valid_mask'], dtype=np.float32)
+            if int(mask.sum()) >= 2:
+                self._voc_species_map[sp['scientific_name']] = (int(sp['species_id']), mask)
+
+        sess_opts = ort.SessionOptions()
+        sess_opts.intra_op_num_threads = min(2, os.cpu_count() or 1)
+        self._voc_ort = ort.InferenceSession(onnx_path, sess_options=sess_opts, providers=['CPUExecutionProvider'])
+        log.info(
+            'Loaded WP vocalization head: wp_vocalization_head.onnx (%d multi-voc species, min_conf=%.2f)',
+            len(self._voc_species_map), self._voc_min_conf,
+        )
+
+    def _classify_vocalization(self, emb, sci_name):
+        entry = self._voc_species_map.get(sci_name)
+        if entry is None or self._voc_ort is None:
+            return None
+        sp_id, valid_mask = entry
+        logits = self._voc_ort.run(
+            None,
+            {
+                'embeddings': emb,
+                'species_id': np.array([sp_id], dtype=np.int64),
+            },
+        )[0][0]
+        masked = np.where(valid_mask > 0.5, logits, -1e9)
+        shifted = masked - np.max(masked)
+        exp_x = np.exp(shifted) * valid_mask
+        denom = float(np.sum(exp_x))
+        if denom <= 0.0:
+            return None
+        probs = exp_x / denom
+        best_idx = int(np.argmax(probs))
+        best_p = float(probs[best_idx])
+        if best_p >= self._voc_min_conf and best_idx < len(self._voc_keys):
+            return self._voc_keys[best_idx], best_p
+        return None
 
     def _set_meta_model(self):
         return get_meta_model(self.model_name)
@@ -302,10 +380,23 @@ class BirdNetV3(BirdNet):
         return [(self.labels[i], float(p)) for i, p in zip(top_idx, top_probs)]
 
     def predict(self, chunk):
+        self.last_vocalizations = {}
         self.interpreter.set_tensor(self._input_layer_idx, np.array(chunk, dtype='float32')[np.newaxis, :])
         self.interpreter.invoke()
         probs = self.interpreter.get_tensor(self._output_layer_idx)[0]
-        return self._top_k_labels(probs)
+        top_results = self._top_k_labels(probs)
+
+        if self._voc_ort is not None and self._embed_layer_idx is not None:
+            emb = None
+            for sci_name, prob in top_results:
+                if prob >= self._det_conf_floor and sci_name in self._voc_species_map:
+                    if emb is None:
+                        emb = self.interpreter.get_tensor(self._embed_layer_idx).astype(np.float32, copy=False)
+                    voc_res = self._classify_vocalization(emb, sci_name)
+                    if voc_res is not None:
+                        self.last_vocalizations[sci_name] = voc_res
+
+        return top_results
 
     def set_meta_data(self, lat, lon, week):
         if self._mdata_model is not None:

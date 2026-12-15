@@ -79,6 +79,10 @@ if(isset($_GET["latitude"])){
   } else {
     $data_model_version = 1;
   }
+  $wp_vocalization_enabled = isset($_GET['wp_vocalization_enabled']) ? 1 : 0;
+  $wp_voc_min_conf = isset($_GET['wp_voc_min_conf']) && is_numeric($_GET['wp_voc_min_conf'])
+    ? max(0.35, min(0.95, floatval($_GET['wp_voc_min_conf'])))
+    : 0.65;
   $only_notify_species_names = htmlspecialchars_decode($_GET['only_notify_species_names'], ENT_QUOTES);
   $only_notify_species_names_2 = htmlspecialchars_decode($_GET['only_notify_species_names_2'], ENT_QUOTES);
 
@@ -160,6 +164,16 @@ if(isset($_GET["latitude"])){
   $contents = preg_replace("/MODEL=.*/", "MODEL=$model", $contents);
   $contents = preg_replace("/SF_THRESH=.*/", "SF_THRESH=$sf_thresh", $contents);
   $contents = preg_replace("/DATA_MODEL_VERSION=.*/", "DATA_MODEL_VERSION=$data_model_version", $contents);
+  if (preg_match("/^WP_VOCALIZATION_ENABLED=.*/m", $contents)) {
+    $contents = preg_replace("/^WP_VOCALIZATION_ENABLED=.*/m", "WP_VOCALIZATION_ENABLED=$wp_vocalization_enabled", $contents);
+  } else {
+    $contents .= "\nWP_VOCALIZATION_ENABLED=$wp_vocalization_enabled\n";
+  }
+  if (preg_match("/^WP_VOC_MIN_CONF=.*/m", $contents)) {
+    $contents = preg_replace("/^WP_VOC_MIN_CONF=.*/m", "WP_VOC_MIN_CONF=$wp_voc_min_conf", $contents);
+  } else {
+    $contents .= "\nWP_VOC_MIN_CONF=$wp_voc_min_conf\n";
+  }
   $contents = preg_replace("/APPRISE_ONLY_NOTIFY_SPECIES_NAMES=.*/", "APPRISE_ONLY_NOTIFY_SPECIES_NAMES=\"$only_notify_species_names\"", $contents);
   $contents = preg_replace("/APPRISE_ONLY_NOTIFY_SPECIES_NAMES_2=.*/", "APPRISE_ONLY_NOTIFY_SPECIES_NAMES_2=\"$only_notify_species_names_2\"", $contents);
 
@@ -241,6 +255,10 @@ $config = get_config($force_reload=true);
     } else {
       document.getElementById("soft").style.display="none";
     }
+    var vocBox = document.getElementById("wp_voc_box");
+    if (vocBox) {
+      vocBox.style.display = v3 ? "block" : "none";
+    }
   });
 }, false);
 function sendTestNotification(e) {
@@ -280,6 +298,13 @@ function sendTestNotification(e) {
       ?>
       </select>
       <br>
+      <?php $is_v3_selected = ($config['MODEL'] == "BirdNET+_V3.0_Global_12K_FP16" || $config['MODEL'] == "BirdNET+_V3.0_Global_12K_FP16_pruned"); ?>
+      <div id="wp_voc_box" style="margin:6px 0; <?php if(!$is_v3_selected) { echo 'display:none;'; } ?>">
+        <input type="checkbox" id="wp_vocalization_enabled" name="wp_vocalization_enabled" <?php if(($config['WP_VOCALIZATION_ENABLED'] ?? '0') == '1') { echo "checked"; } ?> >
+        <label for="wp_vocalization_enabled">WP Vocalization Tagging (Song / Flight Call / Call)</label>
+        &nbsp; Min Conf [0.35–0.95]:
+        <input name="wp_voc_min_conf" type="number" style="width:4.5em;" min="0.35" max="0.95" step="0.05" value="<?php echo htmlspecialchars($config['WP_VOC_MIN_CONF'] ?? '0.65'); ?>"/>
+      </div>
       <span <?php if($config['MODEL'] == "BirdNET_6K_GLOBAL_MODEL") { ?>style="display: none"<?php } ?> id="soft">
       <input type="checkbox" name="data_model_version" <?php if($config['DATA_MODEL_VERSION'] == 2) { echo "checked"; };?> >
       <label for="data_model_version">Species range model V2.4 - V2</label>  [ <a target="_blank" href="https://github.com/kahst/BirdNET-Analyzer/discussions/234">Info here</a> ]<br>

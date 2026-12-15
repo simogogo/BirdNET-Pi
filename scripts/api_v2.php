@@ -125,6 +125,51 @@ function set_file_lock_state($home, $fileRelPath, $lock)
     return @file_put_contents($excludeFile, $content, LOCK_EX) !== false;
 }
 
+function has_vocalization_columns($db)
+{
+    static $cached = null;
+    if ($cached !== null) {
+        return $cached;
+    }
+    $res = @$db->query("PRAGMA table_info(detections)");
+    if (!$res) {
+        $cached = false;
+        return false;
+    }
+    $cols = [];
+    while ($row = $res->fetchArray(SQLITE3_ASSOC)) {
+        $cols[$row['name']] = true;
+    }
+    $cached = isset($cols['Vocalization']) && isset($cols['Voc_Confidence']);
+    return $cached;
+}
+
+function normalize_vocalization_filter($raw)
+{
+    if ($raw === null) {
+        return null;
+    }
+    $val = strtolower(trim((string) $raw));
+    if (in_array($val, ['song', 'flight_call', 'call', 'none'], true)) {
+        return $val;
+    }
+    return null;
+}
+
+function apply_vocalization_row_fields(&$row, $hasVoc)
+{
+    if (!$hasVoc) {
+        $row['Vocalization'] = null;
+        $row['Voc_Confidence'] = null;
+        return;
+    }
+    $voc = isset($row['Vocalization']) ? trim((string) $row['Vocalization']) : '';
+    $row['Vocalization'] = $voc !== '' ? $voc : null;
+    $row['Voc_Confidence'] = (isset($row['Voc_Confidence']) && $row['Voc_Confidence'] !== null && $row['Voc_Confidence'] !== '')
+        ? floatval($row['Voc_Confidence'])
+        : null;
+}
+
 //  Router
 $config = get_config();
 set_timezone();
@@ -272,7 +317,9 @@ function handle_overview()
     $db = get_db();
 
     // Most recent detection
-    $stmt = $db->prepare("SELECT Date, Time, Com_Name, Sci_Name, Confidence, File_Name 
+    $hasVoc = has_vocalization_columns($db);
+    $vocCols = $hasVoc ? ", Vocalization, Voc_Confidence" : "";
+    $stmt = $db->prepare("SELECT Date, Time, Com_Name, Sci_Name, Confidence, File_Name{$vocCols}
                           FROM detections ORDER BY Date DESC, Time DESC LIMIT 1");
     ensure_db_ok($stmt);
     $result = $stmt->execute();
@@ -282,6 +329,7 @@ function handle_overview()
         $relPath = format_detection_rel_path($latest['Date'], $latest['Com_Name'], $latest['File_Name']);
         $latest['Confidence'] = floatval($latest['Confidence']);
         $latest['is_locked'] = isset($excludedMap[$relPath]);
+        apply_vocalization_row_fields($latest, $hasVoc);
     }
 
     // Top species today
@@ -316,10 +364,12 @@ function handle_detections($method, $id)
 
     $db = get_db();
     $home = get_home();
+    $hasVoc = has_vocalization_columns($db);
     $date = $_GET['date'] ?? date('Y-m-d');
     $species = $_GET['species'] ?? null;
     $hour = $_GET['hour'] ?? null;
     $min_confidence = floatval($_GET['min_confidence'] ?? 0);
+    $vocalization = normalize_vocalization_filter($_GET['vocalization'] ?? null);
 
     // Lightweight grouped summary for a date (all species & all hours, no 1500 row cap)
     if ($id === 'summary') {
@@ -328,6 +378,14 @@ function handle_detections($method, $id)
         if ($min_confidence > 0) {
             $where[] = 'Confidence >= :minconf';
             $params[':minconf'] = $min_confidence;
+        }
+        if ($vocalization !== null && $hasVoc) {
+            if ($vocalization === 'none') {
+                $where[] = "(Vocalization IS NULL OR Vocalization = '')";
+            } else {
+                $where[] = 'Vocalization = :voc';
+                $params[':voc'] = $vocalization;
+            }
         }
         $whereStr = implode(' AND ', $where);
 
@@ -413,9 +471,18 @@ function handle_detections($method, $id)
         $where[] = "Confidence >= :minconf";
         $params[':minconf'] = $min_confidence;
     }
+    if ($vocalization !== null && $hasVoc) {
+        if ($vocalization === 'none') {
+            $where[] = "(Vocalization IS NULL OR Vocalization = '')";
+        } else {
+            $where[] = "Vocalization = :voc";
+            $params[':voc'] = $vocalization;
+        }
+    }
 
     $whereStr = count($where) > 0 ? implode(' AND ', $where) : '1=1';
-    $sql = "SELECT Date, Time, Com_Name, Sci_Name, Confidence, File_Name, Lat, Lon
+    $vocCols = $hasVoc ? ", Vocalization, Voc_Confidence" : "";
+    $sql = "SELECT Date, Time, Com_Name, Sci_Name, Confidence, File_Name, Lat, Lon{$vocCols}
             FROM detections WHERE $whereStr 
             ORDER BY Date DESC, Time DESC LIMIT :limit OFFSET :offset";
 
@@ -435,6 +502,7 @@ function handle_detections($method, $id)
         $row['Confidence'] = floatval($row['Confidence']);
         $fileRelPath = format_detection_rel_path($row['Date'], $row['Com_Name'], $row['File_Name']);
         $row['is_locked'] = isset($excludedMap[$fileRelPath]);
+        apply_vocalization_row_fields($row, $hasVoc);
         $detections[] = $row;
     }
 
@@ -494,14 +562,39 @@ function handle_species($method, $id, $action)
         $info['avg_confidence'] = floatval($info['avg_confidence']);
 
         // Best detection
-        $stmt2 = $db->prepare("SELECT Date, Time, File_Name, Confidence, Com_Name, Sci_Name 
+        $hasVoc = has_vocalization_columns($db);
+        $vocCols = $hasVoc ? ", Vocalization, Voc_Confidence" : "";
+        $stmt2 = $db->prepare("SELECT Date, Time, File_Name, Confidence, Com_Name, Sci_Name{$vocCols}
                                FROM detections WHERE Sci_Name = :name 
                                ORDER BY Confidence DESC LIMIT 1");
         $stmt2->bindValue(':name', $sci_name);
         $best = $stmt2->execute()->fetchArray(SQLITE3_ASSOC);
-        if ($best)
+        if ($best) {
             $best['Confidence'] = floatval($best['Confidence']);
+            apply_vocalization_row_fields($best, $hasVoc);
+        }
         $info['best_detection'] = $best;
+
+        // Vocalization tag breakdown (purely informational, does not alter detection_count)
+        $vocCounts = ['song' => 0, 'flight_call' => 0, 'call' => 0, 'unclassified' => 0];
+        if ($hasVoc) {
+            $stmtVoc = $db->prepare("SELECT Vocalization, COUNT(*) as count
+                                     FROM detections WHERE Sci_Name = :name
+                                     GROUP BY Vocalization");
+            $stmtVoc->bindValue(':name', $sci_name);
+            $rVoc = $stmtVoc->execute();
+            while ($vRow = $rVoc->fetchArray(SQLITE3_ASSOC)) {
+                $k = strtolower(trim((string) ($vRow['Vocalization'] ?? '')));
+                if ($k === '' || !isset($vocCounts[$k])) {
+                    $vocCounts['unclassified'] += (int) $vRow['count'];
+                } else {
+                    $vocCounts[$k] += (int) $vRow['count'];
+                }
+            }
+        } else {
+            $vocCounts['unclassified'] = $info['detection_count'];
+        }
+        $info['vocalization_counts'] = $vocCounts;
 
         // Daily trend (last 30 days)
         $stmt3 = $db->prepare("SELECT Date, COUNT(*) as count 
@@ -674,8 +767,10 @@ function handle_recordings($method, $id, $action)
             $from_time = $_GET['from_time'] ?? null;
             $to_time = $_GET['to_time'] ?? null;
             $species = $_GET['species'] ?? null;
+            $vocalization = normalize_vocalization_filter($_GET['vocalization'] ?? null);
             $sort = $_GET['sort'] ?? 'date';
             $limit = intval($_GET['limit'] ?? 200);
+            $hasVoc = has_vocalization_columns($db);
 
             $where = [];
             $params = [];
@@ -708,6 +803,14 @@ function handle_recordings($method, $id, $action)
                 $where[] = "Sci_Name = :species";
                 $params[':species'] = $species;
             }
+            if ($vocalization !== null && $hasVoc) {
+                if ($vocalization === 'none') {
+                    $where[] = "(Vocalization IS NULL OR Vocalization = '')";
+                } else {
+                    $where[] = "Vocalization = :voc";
+                    $params[':voc'] = $vocalization;
+                }
+            }
 
             $whereStr = count($where) > 0 ? implode(' AND ', $where) : '1=1';
             $sortMap = [
@@ -716,7 +819,8 @@ function handle_recordings($method, $id, $action)
             ];
             $orderBy = isset($sortMap[$sort]) ? $sortMap[$sort] : 'Time DESC';
 
-            $stmt = $db->prepare("SELECT Date, Time, Com_Name, Sci_Name, Confidence, File_Name 
+            $vocCols = $hasVoc ? ", Vocalization, Voc_Confidence" : "";
+            $stmt = $db->prepare("SELECT Date, Time, Com_Name, Sci_Name, Confidence, File_Name{$vocCols}
                                   FROM detections WHERE $whereStr 
                                   ORDER BY $orderBy LIMIT :limit");
             foreach ($params as $k => $v) {
@@ -735,6 +839,7 @@ function handle_recordings($method, $id, $action)
                 $row['Confidence'] = floatval($row['Confidence']);
                 $row['file_exists'] = file_exists($filePath);
                 $row['is_locked'] = isset($excludedMap[$fileRelPath]);
+                apply_vocalization_row_fields($row, $hasVoc);
                 $recordings[] = $row;
             }
 
@@ -847,8 +952,39 @@ function handle_recordings($method, $id, $action)
                 }
 
                 json_success(['locked' => $lock]);
+            } elseif ($action === 'vocalization' || array_key_exists('vocalization', $body)) {
+                $dbRw = get_db_rw();
+                if (!has_vocalization_columns($dbRw)) {
+                    json_error('Colonna Vocalization non presente nel database', 400);
+                }
+                $rawVoc = $body['vocalization'] ?? null;
+                $vocVal = null;
+                if ($rawVoc !== null && trim((string) $rawVoc) !== '') {
+                    $norm = normalize_vocalization_filter($rawVoc);
+                    if ($norm === null || $norm === 'none') {
+                        json_error('Valore vocalization non valido (song, flight_call, call o null)', 400);
+                    }
+                    $vocVal = $norm;
+                }
+                $sciName = $_GET['sci_name'] ?? null;
+                $date = $_GET['date'] ?? null;
+                $time = $_GET['time'] ?? null;
+                $where = ['File_Name = :fn'];
+                $params = [':fn' => $fileName];
+                if ($sciName) { $where[] = 'Sci_Name = :sn'; $params[':sn'] = $sciName; }
+                if ($date) { $where[] = 'Date = :d'; $params[':d'] = $date; }
+                if ($time) { $where[] = 'Time = :t'; $params[':t'] = $time; }
+                $upd = $dbRw->prepare("UPDATE detections SET Vocalization = :voc, Voc_Confidence = NULL WHERE " . implode(' AND ', $where));
+                $upd->bindValue(':voc', $vocVal, $vocVal === null ? SQLITE3_NULL : SQLITE3_TEXT);
+                foreach ($params as $k => $v) {
+                    $upd->bindValue($k, $v);
+                }
+                if ($upd->execute() === false) {
+                    json_error('Aggiornamento vocalization fallito: ' . $dbRw->lastErrorMsg(), 500);
+                }
+                json_success(['updated' => true, 'vocalization' => $vocVal, 'rows_affected' => $dbRw->changes()]);
             } else {
-                json_error('Azione non specificata (id o lock)', 400);
+                json_error('Azione non specificata (id, lock o vocalization)', 400);
             }
             break;
 
@@ -1587,6 +1723,8 @@ function handle_config($method, $id = null)
             'V3_EXTRA_CLASSES' => '',
             'V3_CHUNK_DURATION' => '3',
             'V3_THREADS' => '2',
+            'WP_VOCALIZATION_ENABLED' => '0',
+            'WP_VOC_MIN_CONF' => '0.65',
             'APPRISE_ONLY_NOTIFY_SPECIES_NAMES' => '',
             'APPRISE_ONLY_NOTIFY_SPECIES_NAMES_2' => '',
 
@@ -1676,6 +1814,8 @@ function handle_config($method, $id = null)
             'V3_EXTRA_CLASSES',
             'V3_CHUNK_DURATION',
             'V3_THREADS',
+            'WP_VOCALIZATION_ENABLED',
+            'WP_VOC_MIN_CONF',
             'APPRISE_ONLY_NOTIFY_SPECIES_NAMES',
             'APPRISE_ONLY_NOTIFY_SPECIES_NAMES_2',
 
@@ -1734,6 +1874,14 @@ function handle_config($method, $id = null)
                 if ($valNum < 20) $valNum = 20;
                 if ($valNum > 99) $valNum = 99;
                 $value = (string) $valNum;
+            } elseif ($key === 'WP_VOCALIZATION_ENABLED') {
+                $value = in_array(strtolower(trim((string) $value)), ['1', 'true', 'yes', 'on'], true) ? '1' : '0';
+            } elseif ($key === 'WP_VOC_MIN_CONF') {
+                $valNum = (float) str_replace(',', '.', (string) $value);
+                if (!is_numeric(str_replace(',', '.', (string) $value))) $valNum = 0.65;
+                if ($valNum < 0.35) $valNum = 0.35;
+                if ($valNum > 0.95) $valNum = 0.95;
+                $value = rtrim(rtrim(sprintf("%.2f", $valNum), '0'), '.');
             } elseif (in_array($key, ['SF_THRESH', 'LATITUDE', 'LONGITUDE', 'RARE_SPECIES_THRESHOLD'])) {
                 $value = str_replace(',', '.', (string) $value);
                 if (is_numeric($value)) {
@@ -2826,9 +2974,11 @@ function handle_export($method, $id)
 
     if ($method === 'GET' && $id === 'csv') {
         $db = get_db();
+        $hasVoc = has_vocalization_columns($db);
         $from_date = $_GET['from_date'] ?? null;
         $to_date = $_GET['to_date'] ?? null;
         $species = $_GET['species'] ?? null;
+        $vocalization = normalize_vocalization_filter($_GET['vocalization'] ?? null);
 
         $where = [];
         $params = [];
@@ -2854,9 +3004,18 @@ function handle_export($method, $id)
                 $where[] = "Sci_Name IN (" . implode(',', $inClause) . ")";
             }
         }
+        if ($vocalization !== null && $hasVoc) {
+            if ($vocalization === 'none') {
+                $where[] = "(Vocalization IS NULL OR Vocalization = '')";
+            } else {
+                $where[] = "Vocalization = :voc";
+                $params[':voc'] = $vocalization;
+            }
+        }
 
         $whereStr = count($where) > 0 ? implode(' AND ', $where) : '1=1';
-        $stmt = $db->prepare("SELECT Date, Time, Sci_Name, Com_Name, Confidence, Lat, Lon, Cutoff FROM detections WHERE $whereStr ORDER BY Date ASC, Time ASC");
+        $vocCols = $hasVoc ? ", Vocalization, Voc_Confidence" : "";
+        $stmt = $db->prepare("SELECT Date, Time, Sci_Name, Com_Name, Confidence, Lat, Lon, Cutoff{$vocCols} FROM detections WHERE $whereStr ORDER BY Date ASC, Time ASC");
         foreach ($params as $k => $v) {
             $stmt->bindValue($k, $v);
         }
@@ -2866,11 +3025,16 @@ function handle_export($method, $id)
         header('Content-Disposition: attachment; filename="BirdNET_Export_' . date('Ymd_His') . '.csv"');
 
         $output = fopen('php://output', 'w');
-        fputcsv($output, ['Date', 'Time', 'Sci_Name', 'Com_Name', 'Confidence', 'Lat', 'Lon', 'Cutoff']);
+        $headers = ['Date', 'Time', 'Sci_Name', 'Com_Name', 'Confidence', 'Lat', 'Lon', 'Cutoff'];
+        if ($hasVoc) {
+            $headers[] = 'Vocalization';
+            $headers[] = 'Voc_Confidence';
+        }
+        fputcsv($output, $headers);
 
         $result = $stmt->execute();
         while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
-            fputcsv($output, [
+            $csvRow = [
                 $row['Date'],
                 $row['Time'],
                 $row['Sci_Name'],
@@ -2879,7 +3043,12 @@ function handle_export($method, $id)
                 $row['Lat'],
                 $row['Lon'],
                 $row['Cutoff']
-            ]);
+            ];
+            if ($hasVoc) {
+                $csvRow[] = $row['Vocalization'] ?? '';
+                $csvRow[] = $row['Voc_Confidence'] ?? '';
+            }
+            fputcsv($output, $csvRow);
         }
         fclose($output);
         exit;
