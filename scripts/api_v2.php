@@ -389,8 +389,14 @@ function handle_detections($method, $id)
         }
         $whereStr = implode(' AND ', $where);
 
+        $vocAggSql = $hasVoc
+            ? ", SUM(CASE WHEN Vocalization = 'song' THEN 1 ELSE 0 END) as voc_song,
+                 SUM(CASE WHEN Vocalization = 'flight_call' THEN 1 ELSE 0 END) as voc_flight_call,
+                 SUM(CASE WHEN Vocalization = 'call' THEN 1 ELSE 0 END) as voc_call"
+            : "";
+
         $speciesSql = "SELECT Sci_Name, MAX(Com_Name) as Com_Name, COUNT(*) as count,
-                              MAX(Confidence) as max_confidence, MAX(Time) as last_time
+                              MAX(Confidence) as max_confidence, MAX(Time) as last_time{$vocAggSql}
                        FROM detections
                        WHERE $whereStr
                        GROUP BY Sci_Name
@@ -412,11 +418,14 @@ function handle_detections($method, $id)
                 'count' => $cnt,
                 'max_confidence' => floatval($row['max_confidence']),
                 'last_time' => $row['last_time'],
+                'voc_song' => $hasVoc ? (int) ($row['voc_song'] ?? 0) : 0,
+                'voc_flight_call' => $hasVoc ? (int) ($row['voc_flight_call'] ?? 0) : 0,
+                'voc_call' => $hasVoc ? (int) ($row['voc_call'] ?? 0) : 0,
             ];
         }
 
         $hoursSql = "SELECT substr(Time, 1, 2) as hour, COUNT(*) as count,
-                            COUNT(DISTINCT Sci_Name) as species_count
+                            COUNT(DISTINCT Sci_Name) as species_count{$vocAggSql}
                      FROM detections
                      WHERE $whereStr
                      GROUP BY substr(Time, 1, 2)
@@ -433,6 +442,9 @@ function handle_detections($method, $id)
                 'hour' => $row['hour'],
                 'count' => (int) $row['count'],
                 'species_count' => (int) $row['species_count'],
+                'voc_song' => $hasVoc ? (int) ($row['voc_song'] ?? 0) : 0,
+                'voc_flight_call' => $hasVoc ? (int) ($row['voc_flight_call'] ?? 0) : 0,
+                'voc_call' => $hasVoc ? (int) ($row['voc_call'] ?? 0) : 0,
             ];
         }
 
@@ -638,7 +650,31 @@ function handle_species($method, $id, $action)
     // List all species
     $sort = $_GET['sort'] ?? 'occurrences';
     $date = $_GET['date'] ?? null;
-    $result = fetch_species_array($sort, $date);
+    $hasVoc = has_vocalization_columns($db);
+    $vocAggSql = $hasVoc
+        ? ", SUM(CASE WHEN Vocalization = 'song' THEN 1 ELSE 0 END) as voc_song,
+             SUM(CASE WHEN Vocalization = 'flight_call' THEN 1 ELSE 0 END) as voc_flight_call,
+             SUM(CASE WHEN Vocalization = 'call' THEN 1 ELSE 0 END) as voc_call"
+        : "";
+    $whereClause = ($date !== null && $date !== '') ? "WHERE Date = :date" : "";
+    if ($sort === 'occurrences') {
+        $orderBy = "COUNT(*) DESC";
+    } elseif ($sort === 'confidence') {
+        $orderBy = "MAX(Confidence) DESC";
+    } elseif ($sort === 'date') {
+        $orderBy = "MIN(Date) DESC, Time DESC";
+    } else {
+        $orderBy = "Com_Name ASC";
+    }
+    $stmtList = $db->prepare("SELECT Date, Time, File_Name, Com_Name, Sci_Name, COUNT(*) as Count, MAX(Confidence) as MaxConfidence{$vocAggSql}
+                              FROM detections $whereClause
+                              GROUP BY Sci_Name
+                              ORDER BY $orderBy");
+    if ($date !== null && $date !== '') {
+        $stmtList->bindValue(':date', $date);
+    }
+    ensure_db_ok($stmtList);
+    $result = $stmtList->execute();
 
     $species = [];
     while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
@@ -650,6 +686,9 @@ function handle_species($method, $id, $action)
             'Date' => $row['Date'],
             'Time' => $row['Time'],
             'File_Name' => $row['File_Name'],
+            'voc_song' => $hasVoc ? (int) ($row['voc_song'] ?? 0) : 0,
+            'voc_flight_call' => $hasVoc ? (int) ($row['voc_flight_call'] ?? 0) : 0,
+            'voc_call' => $hasVoc ? (int) ($row['voc_call'] ?? 0) : 0,
         ];
     }
 
@@ -714,8 +753,15 @@ function handle_species_by_period($method)
     ];
     $orderBy = $sortMap[$sort] ?? 'Count DESC';
 
+    $hasVoc = has_vocalization_columns($db);
+    $vocAggSql = $hasVoc
+        ? ", SUM(CASE WHEN Vocalization = 'song' THEN 1 ELSE 0 END) as voc_song,
+             SUM(CASE WHEN Vocalization = 'flight_call' THEN 1 ELSE 0 END) as voc_flight_call,
+             SUM(CASE WHEN Vocalization = 'call' THEN 1 ELSE 0 END) as voc_call"
+        : "";
+
     $sql = "SELECT Com_Name, Sci_Name, COUNT(*) as Count, MAX(Confidence) as MaxConfidence, 
-                   MAX(Date) as Date, MAX(Time) as Time, File_Name
+                   MAX(Date) as Date, MAX(Time) as Time, File_Name{$vocAggSql}
             FROM detections 
             $whereStr 
             GROUP BY Sci_Name 
@@ -738,6 +784,9 @@ function handle_species_by_period($method)
             'Date' => $row['Date'],
             'Time' => $row['Time'],
             'File_Name' => $row['File_Name'],
+            'voc_song' => $hasVoc ? (int) ($row['voc_song'] ?? 0) : 0,
+            'voc_flight_call' => $hasVoc ? (int) ($row['voc_flight_call'] ?? 0) : 0,
+            'voc_call' => $hasVoc ? (int) ($row['voc_call'] ?? 0) : 0,
         ];
     }
 
@@ -3229,36 +3278,90 @@ function handle_trends($method, $species, $start_date, $end_date)
     }
 
     $db = get_db();
+    $hasVoc = has_vocalization_columns($db);
+    $vocalization = normalize_vocalization_filter($_GET['vocalization'] ?? null);
 
-    $where_clause = "Sci_Name = :species";
+    $base_where = "Sci_Name = :species";
     $where_clause_daily = "d.Sci_Name = :species";
 
     if ($start_date && $end_date && preg_match('/^\d{4}-\d{2}-\d{2}$/', $start_date) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $end_date)) {
-        $where_clause .= " AND Date BETWEEN '$start_date' AND '$end_date'";
+        $base_where .= " AND Date BETWEEN '$start_date' AND '$end_date'";
         $where_clause_daily .= " AND d.Date BETWEEN '$start_date' AND '$end_date'";
     } else {
-        $where_clause .= " AND Date >= DATE('now', '-30 days', 'localtime')";
+        $base_where .= " AND Date >= DATE('now', '-30 days', 'localtime')";
         $where_clause_daily .= " AND d.Date >= DATE('now', '-30 days', 'localtime')";
+    }
+
+    $where_clause = $base_where;
+    if ($vocalization !== null && $hasVoc) {
+        if ($vocalization === 'none') {
+            $where_clause .= " AND (Vocalization IS NULL OR Vocalization = '')";
+            $where_clause_daily .= " AND (d.Vocalization IS NULL OR d.Vocalization = '')";
+        } else {
+            $where_clause .= " AND Vocalization = :voc";
+            $where_clause_daily .= " AND d.Vocalization = :voc";
+        }
+    }
+
+    $bindFilteredParams = function ($stmt) use ($species, $vocalization, $hasVoc) {
+        $stmt->bindValue(':species', $species);
+        if ($vocalization !== null && $vocalization !== 'none' && $hasVoc) {
+            $stmt->bindValue(':voc', $vocalization);
+        }
+    };
+
+    // 0. Unfiltered vocalization counts for the period (so filter chips keep period totals)
+    $vocCounts = ['song' => 0, 'flight_call' => 0, 'call' => 0, 'unclassified' => 0, 'total' => 0];
+    $fallbackComName = '';
+    if ($hasVoc) {
+        $stmt_voc = $db->prepare("SELECT Vocalization, COUNT(*) as count, MAX(Com_Name) as Com_Name FROM detections WHERE $base_where GROUP BY Vocalization");
+        $stmt_voc->bindValue(':species', $species);
+        ensure_db_ok($stmt_voc);
+        $res_voc = $stmt_voc->execute();
+        while ($vRow = $res_voc->fetchArray(SQLITE3_ASSOC)) {
+            $c = (int) $vRow['count'];
+            $vocCounts['total'] += $c;
+            if ($fallbackComName === '' && !empty($vRow['Com_Name'])) {
+                $fallbackComName = $vRow['Com_Name'];
+            }
+            $k = strtolower(trim((string) ($vRow['Vocalization'] ?? '')));
+            if ($k === '' || !isset($vocCounts[$k])) {
+                $vocCounts['unclassified'] += $c;
+            } else {
+                $vocCounts[$k] += $c;
+            }
+        }
+    } else {
+        $stmt_base_tot = $db->prepare("SELECT COUNT(*) as total, MAX(Com_Name) as Com_Name FROM detections WHERE $base_where");
+        $stmt_base_tot->bindValue(':species', $species);
+        ensure_db_ok($stmt_base_tot);
+        $bRow = $stmt_base_tot->execute()->fetchArray(SQLITE3_ASSOC);
+        $t = (int) ($bRow['total'] ?? 0);
+        $fallbackComName = $bRow['Com_Name'] ?? '';
+        $vocCounts['unclassified'] = $t;
+        $vocCounts['total'] = $t;
     }
 
     // 1. Static stats
     $stmt_stats = $db->prepare("SELECT Com_Name, COUNT(*) as total, MAX(Confidence) as max_conf, AVG(Confidence) as avg_conf, MIN(Date) as first_seen, MAX(Date) as last_seen FROM detections WHERE $where_clause");
-    $stmt_stats->bindValue(':species', $species);
+    $bindFilteredParams($stmt_stats);
     ensure_db_ok($stmt_stats);
     $stats = $stmt_stats->execute()->fetchArray(SQLITE3_ASSOC);
 
     // Best detection
-    $stmt_best = $db->prepare("SELECT Date, Time, File_Name, Confidence, Com_Name, Sci_Name FROM detections WHERE $where_clause ORDER BY Confidence DESC LIMIT 1");
-    $stmt_best->bindValue(':species', $species);
+    $vocCols = $hasVoc ? ", Vocalization, Voc_Confidence" : "";
+    $stmt_best = $db->prepare("SELECT Date, Time, File_Name, Confidence, Com_Name, Sci_Name{$vocCols} FROM detections WHERE $where_clause ORDER BY Confidence DESC LIMIT 1");
+    $bindFilteredParams($stmt_best);
     ensure_db_ok($stmt_best);
     $best = $stmt_best->execute()->fetchArray(SQLITE3_ASSOC);
     if ($best) {
         $best['Confidence'] = floatval($best['Confidence']);
+        apply_vocalization_row_fields($best, $hasVoc);
     }
 
     // 2. Hourly distribution
     $stmt_hourly = $db->prepare("SELECT SUBSTR(Time, 1, 2) as hour, COUNT(*) as count FROM detections WHERE $where_clause GROUP BY hour");
-    $stmt_hourly->bindValue(':species', $species);
+    $bindFilteredParams($stmt_hourly);
     ensure_db_ok($stmt_hourly);
     $res_hourly = $stmt_hourly->execute();
     $hourly = array_fill(0, 24, 0);
@@ -3268,12 +3371,34 @@ function handle_trends($method, $species, $start_date, $end_date)
 
     // 3a. Get daily detections
     $stmt_daily = $db->prepare("SELECT Date, COUNT(*) as count FROM detections WHERE $where_clause GROUP BY Date ORDER BY Date ASC");
-    $stmt_daily->bindValue(':species', $species);
+    $bindFilteredParams($stmt_daily);
     ensure_db_ok($stmt_daily);
     $res_daily = $stmt_daily->execute();
     $daily_raw_map = [];
     while ($row = $res_daily->fetchArray(SQLITE3_ASSOC)) {
         $daily_raw_map[$row['Date']] = (int) $row['count'];
+    }
+
+    // 3a-bis. Unfiltered daily detections broken down by vocalization (for stacked timeline)
+    $daily_voc_map = [];
+    if ($hasVoc) {
+        $stmt_daily_voc = $db->prepare("SELECT Date,
+                SUM(CASE WHEN Vocalization = 'song' THEN 1 ELSE 0 END) as song,
+                SUM(CASE WHEN Vocalization = 'flight_call' THEN 1 ELSE 0 END) as flight_call,
+                SUM(CASE WHEN Vocalization = 'call' THEN 1 ELSE 0 END) as call,
+                SUM(CASE WHEN Vocalization IS NULL OR Vocalization = '' OR Vocalization NOT IN ('song', 'flight_call', 'call') THEN 1 ELSE 0 END) as unclassified
+            FROM detections WHERE $base_where GROUP BY Date ORDER BY Date ASC");
+        $stmt_daily_voc->bindValue(':species', $species);
+        ensure_db_ok($stmt_daily_voc);
+        $res_daily_voc = $stmt_daily_voc->execute();
+        while ($row = $res_daily_voc->fetchArray(SQLITE3_ASSOC)) {
+            $daily_voc_map[$row['Date']] = [
+                'song' => (int) $row['song'],
+                'flight_call' => (int) $row['flight_call'],
+                'call' => (int) $row['call'],
+                'unclassified' => (int) $row['unclassified'],
+            ];
+        }
     }
 
     // Determine continuous date range
@@ -3293,6 +3418,7 @@ function handle_trends($method, $species, $start_date, $end_date)
 
     // 3c. Reconstruct continuous daily statistics
     $daily = [];
+    $daily_by_voc = [];
     $start_ts = strtotime($start_dt);
     $end_ts = strtotime($end_dt);
 
@@ -3300,12 +3426,25 @@ function handle_trends($method, $species, $start_date, $end_date)
         $date_str = date('Y-m-d', $t);
         $count = $daily_raw_map[$date_str] ?? 0;
         $w = $weather_map[$date_str] ?? ['avg_temp' => null, 'avg_wind' => null];
+        $v = $daily_voc_map[$date_str] ?? [
+            'song' => 0,
+            'flight_call' => 0,
+            'call' => 0,
+            'unclassified' => $hasVoc ? 0 : $count,
+        ];
 
         $daily[] = [
             'date' => $date_str,
             'count' => $count,
             'avg_temp' => $w['avg_temp'] !== null ? (float) $w['avg_temp'] : null,
             'avg_wind' => $w['avg_wind'] !== null ? (float) $w['avg_wind'] : null
+        ];
+        $daily_by_voc[] = [
+            'date' => $date_str,
+            'song' => $v['song'],
+            'flight_call' => $v['flight_call'],
+            'call' => $v['call'],
+            'unclassified' => $v['unclassified'],
         ];
     }
 
@@ -3326,7 +3465,7 @@ function handle_trends($method, $species, $start_date, $end_date)
                      JOIN weather w ON d.Date = w.Date AND CAST(SUBSTR(d.Time, 1, 2) AS INT) = w.Hour
                      WHERE $where_clause_daily
                      GROUP BY w.IsDay, description");
-    $stmt_day_night->bindValue(':species', $species);
+    $bindFilteredParams($stmt_day_night);
     ensure_db_ok($stmt_day_night);
     $res_day_night = $stmt_day_night->execute();
     $day_night_data = [
@@ -3343,7 +3482,7 @@ function handle_trends($method, $species, $start_date, $end_date)
 
     // 5. Daily-Hourly distribution for Heatmap
     $stmt_daily_hourly = $db->prepare("SELECT Date, SUBSTR(Time, 1, 2) as hour, COUNT(*) as count FROM detections WHERE $where_clause GROUP BY Date, hour ORDER BY Date ASC, hour ASC");
-    $stmt_daily_hourly->bindValue(':species', $species);
+    $bindFilteredParams($stmt_daily_hourly);
     ensure_db_ok($stmt_daily_hourly);
     $res_daily_hourly = $stmt_daily_hourly->execute();
     $daily_hourly = [];
@@ -3386,17 +3525,20 @@ function handle_trends($method, $species, $start_date, $end_date)
 
     json_success([
         'species' => $species,
+        'vocalization_filter' => $vocalization,
+        'vocalization_counts' => $vocCounts,
         'stats' => [
             'total' => (int) ($stats['total'] ?? 0),
             'max_confidence' => floatval($stats['max_conf'] ?? 0),
             'avg_confidence' => floatval($stats['avg_conf'] ?? 0),
             'first_seen' => $stats['first_seen'] ?? null,
             'last_seen' => $stats['last_seen'] ?? null,
-            'Com_Name' => $stats['Com_Name'] ?? '',
+            'Com_Name' => !empty($stats['Com_Name']) ? $stats['Com_Name'] : $fallbackComName,
             'best_detection' => $best,
         ],
         'hourly_distribution' => $hourly,
         'daily_trend' => $daily,
+        'daily_trend_by_vocalization' => $daily_by_voc,
         'day_night_condition' => $day_night_data,
         'daily_hourly' => $daily_hourly,
         'sun_info' => $sun_info,
