@@ -425,7 +425,7 @@ function handle_detections($method, $id)
         }
 
         $hoursSql = "SELECT substr(Time, 1, 2) as hour, COUNT(*) as count,
-                            COUNT(DISTINCT Sci_Name) as species_count{$vocAggSql}
+                            COUNT(DISTINCT Sci_Name) as species_count
                      FROM detections
                      WHERE $whereStr
                      GROUP BY substr(Time, 1, 2)
@@ -442,9 +442,6 @@ function handle_detections($method, $id)
                 'hour' => $row['hour'],
                 'count' => (int) $row['count'],
                 'species_count' => (int) $row['species_count'],
-                'voc_song' => $hasVoc ? (int) ($row['voc_song'] ?? 0) : 0,
-                'voc_flight_call' => $hasVoc ? (int) ($row['voc_flight_call'] ?? 0) : 0,
-                'voc_call' => $hasVoc ? (int) ($row['voc_call'] ?? 0) : 0,
             ];
         }
 
@@ -714,6 +711,15 @@ function handle_species_by_period($method)
     $from_time = $_GET['from_time'] ?? null;
     $to_time = $_GET['to_time'] ?? null;
     $sort = $_GET['sort'] ?? 'occurrences';
+    $vocalization = normalize_vocalization_filter($_GET['vocalization'] ?? null);
+    $hasVoc = has_vocalization_columns($db);
+
+    if ($from_time && preg_match('/^\d{2}:\d{2}$/', $from_time)) {
+        $from_time .= ':00';
+    }
+    if ($to_time && preg_match('/^\d{2}:\d{2}$/', $to_time)) {
+        $to_time .= ':59';
+    }
 
     $where = [];
     $params = [];
@@ -742,6 +748,14 @@ function handle_species_by_period($method)
         $where[] = "Time <= :to_time";
         $params[':to_time'] = $to_time;
     }
+    if ($vocalization !== null && $hasVoc) {
+        if ($vocalization === 'none') {
+            $where[] = "(Vocalization IS NULL OR Vocalization = '')";
+        } else {
+            $where[] = "Vocalization = :voc";
+            $params[':voc'] = $vocalization;
+        }
+    }
 
     $whereStr = count($where) > 0 ? "WHERE " . implode(' AND ', $where) : "";
 
@@ -753,7 +767,6 @@ function handle_species_by_period($method)
     ];
     $orderBy = $sortMap[$sort] ?? 'Count DESC';
 
-    $hasVoc = has_vocalization_columns($db);
     $vocAggSql = $hasVoc
         ? ", SUM(CASE WHEN Vocalization = 'song' THEN 1 ELSE 0 END) as voc_song,
              SUM(CASE WHEN Vocalization = 'flight_call' THEN 1 ELSE 0 END) as voc_flight_call,
@@ -837,6 +850,13 @@ function handle_recordings($method, $id, $action)
                 $params[':date'] = date('Y-m-d');
             }
 
+            if ($from_time && preg_match('/^\d{2}:\d{2}$/', $from_time)) {
+                $from_time .= ':00';
+            }
+            if ($to_time && preg_match('/^\d{2}:\d{2}$/', $to_time)) {
+                $to_time .= ':59';
+            }
+
             if ($from_time && $to_time) {
                 // Cross-midnight check: if from_time > to_time the range spans midnight
                 if ($from_time > $to_time) {
@@ -863,10 +883,11 @@ function handle_recordings($method, $id, $action)
 
             $whereStr = count($where) > 0 ? implode(' AND ', $where) : '1=1';
             $sortMap = [
+                'date' => 'Date DESC, Time DESC',
                 'confidence' => 'Confidence DESC',
-                'name' => 'Com_Name ASC, Time DESC',
+                'name' => 'Com_Name ASC, Date DESC, Time DESC',
             ];
-            $orderBy = isset($sortMap[$sort]) ? $sortMap[$sort] : 'Time DESC';
+            $orderBy = isset($sortMap[$sort]) ? $sortMap[$sort] : 'Date DESC, Time DESC';
 
             $vocCols = $hasVoc ? ", Vocalization, Voc_Confidence" : "";
             $stmt = $db->prepare("SELECT Date, Time, Com_Name, Sci_Name, Confidence, File_Name{$vocCols}
