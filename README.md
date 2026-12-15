@@ -1,197 +1,270 @@
-<h1 align="center"><a href="https://github.com/mcguirepr89/BirdNET-Pi/blob/main/LICENSE">Review the license!!</a></h1>
-<h1 align="center">You may not use BirdNET-Pi to develop a commercial product!!!!</h1>
-<h1 align="center">
-  BirdNET-Pi
-</h1>
 <p align="center">
-A realtime acoustic bird classification system for the Raspberry Pi 5, 4B, 400, 3B+, and 0W2
-</p>
-<p align="center">
-  <img src="https://user-images.githubusercontent.com/60325264/140656397-bf76bad4-f110-467c-897d-992ff0f96476.png" />
-</p>
-<p align="center">
-Icon made by <a href="https://www.freepik.com" title="Freepik">Freepik</a> from <a href="https://www.flaticon.com/" title="Flaticon">www.flaticon.com</a>
+  <strong>Please review the <a href="LICENSE">LICENSE</a> before using this project.</strong><br/>
+  <strong>Non-commercial use only — you may not use BirdNET-Pi to develop or sell a commercial product.</strong>
 </p>
 
-<h2>BirdNET+ V3.x models now available!!!</h2>
+<h1 align="center">BirdNET-Pi</h1>
 
-## About this fork:
-I've been building on [mcguirepr89's](https://github.com/mcguirepr89/BirdNET-Pi) most excellent work to further update and improve BirdNET-Pi. Maybe someone will find it useful.
-Nachtzuster (https://github.com/Nachtzuster/BirdNET-Pi) is currently doing a great job mantaining this project.
+<p align="center">
+  A real-time acoustic bird identification station for Raspberry Pi 5, 4B, 400, 3B+, and Zero 2 W — now with <strong>BirdNET+ V3.0</strong>, optional <strong>Western Palearctic vocalization tagging</strong>, weather correlation, and a modern responsive <strong>Flutter Web</strong> interface.
+</p>
 
-The idea of this fork is to implement a flutter frontend for most of the project. Some features as phpsysinfo, db maintenance, Tiny file manager and Web terminal will be linked in the flutter app.
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/60325264/140656397-bf76bad4-f110-467c-897d-992ff0f96476.png" alt="BirdNET-Pi Logo" width="140" />
+</p>
 
-At the moment the coverage of legacy frontend features is arount 90%.
+<p align="center">
+  <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img src="https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg" alt="License CC BY-NC-SA 4.0" /></a>
+</p>
 
-This fork indroduces also a new feature:
- - eBird daily CSV (and daily recordings) export
- - Species trends
- - Completelly revamped graphs
- - CSV exports
- - Daily recordings export
- - LDFCS (Long Duration False Color Spectrograms)
- - Weather data from Open-Meteo.com integration
+<p align="center">
+  <sub>Icon made by <a href="https://www.freepik.com" title="Freepik">Freepik</a> from <a href="https://www.flaticon.com/" title="Flaticon">www.flaticon.com</a></sub>
+</p>
 
-Flutter source code of this new frontend is available at https://github.com/simogogo/BirdNET-Pi_FlutterFrontend <- Take a look at the new fully responsive layout!
+---
 
-Changes from original BirdNET-Pi branch include:
+## About This Fork
 
- - Backup & Restore
- - Web ui is much more responsive
- - Daily charts now include all species, not just top/bottom 10
- - Bump apprise version, so more notification type are possible
- - Swipe events on Daily Charts (by @croisez)
- - Support for 'Species range model V2.4 - V2'
- - Bookworm and Trixie support
- - Experimental support for writing transient files to tmpfs
- - Rework analysis to consolidate analysis/server/extraction. Should make analysis more robust and slightly more efficient, especially on installations with a large number of recordings
- - Bump tflite_runtime to 2.17.1, it is faster
- - Rework daily_plot.py (chart_viewer) to run as a daemon to avoid the very expensive startup
- - Lots of fixes & cleanups
+This repository builds on the pioneering work of [**@mcguirepr89**](https://github.com/mcguirepr89/BirdNET-Pi) and the ongoing maintenance by [**Nachtzuster**](https://github.com/Nachtzuster/BirdNET-Pi).
 
-!! note: see 'Migrating' on how to migrate from Nachtzuster
+The main goal of this fork is to pair BirdNET-Pi's rock-solid acoustic monitoring pipeline with a fast, responsive **Flutter Web frontend** (source code at [**simogogo/BirdNET-Pi_FlutterFrontend**](https://github.com/simogogo/BirdNET-Pi_FlutterFrontend)) and the latest **BirdNET+ V3.0** acoustic models — making daily review, phenology tracking, and citizen-science exports genuinely pleasant from both a desktop browser and a phone out in the field. Legacy utilities such as phpSysInfo, Adminer, Tiny File Manager, and the Web Terminal remain directly accessible from the app's System Tools menu.
 
-## Introduction
-BirdNET-Pi is built on the [BirdNET framework](https://github.com/kahst/BirdNET-Analyzer) by [**@kahst**](https://github.com/kahst) <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img src="https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg"></a> using [pre-built TFLite binaries](https://github.com/PINTO0309/TensorflowLite-bin) by [**@PINTO0309**](https://github.com/PINTO0309) . It is able to recognize bird sounds from a USB microphone or sound card in realtime and share its data with the rest of the world.
+### Highlights Added in This Fork
 
-Check out birds from around the world
-- [BirdWeather](https://app.birdweather.com)<br>
+- **BirdNET+ V3.0 Models & Geomodel V3.0.4**: Support for both `BirdNET+_V3.0_Global_12K_FP16` and the lighter `pruned` variant, paired with the `V3.0.4` 14K geographic occurrence model, configurable audio chunk duration (`3s` or `5s`), CPU thread control for Raspberry Pi thermals, and optional non-avian sound classes (Mammalia, Amphibia, Insecta, anthropogenic sounds, and music).
+- **Western Palearctic Vocalization Tagging (Optional ONNX Cap)**: When running BirdNET+ V3.0, you can enable a lightweight species-conditioned ONNX head that inspects the model's embeddings and labels detections as **Song**, **Flight Call**, or **Call** — purely as non-destructive metadata tags that never inflate or distort species totals.
+- **Responsive Flutter Web UI (Desktop & Mobile)**: Built from scratch for fast navigation across large databases, with progressive loading, 20 UI languages, customizable color themes, and smooth touch scrolling on iOS and Android.
+- **Species Trends & Weather Analytics**: Interactive 24-hour polar Rose Chart, Day vs. Night weather profile powered by [Open-Meteo](https://open-meteo.com/), daily detection timelines with temperature/wind overlays and stacked vocalization breakdowns, and a daily-by-hour density heatmap with astronomical sunrise and sunset curves.
+- **Completely Revamped Charts & LDFCS**: Daily, weekly, and monthly interactive reports with hourly weather strips, newly detected species badges, full-species activity heatmaps, and Long Duration False Color Spectrograms (LDFCS).
+- **eBird & Data Export Tools**: Dedicated eBird daily CSV + recordings export wizard, full CSV exports, and asynchronous ZIP archive generation for daily recordings.
 
-## Features
-* **24/7 recording and automatic identification** of bird songs, chirps, and peeps using BirdNET machine learning
-* **Automatic extraction and cataloguing** of bird clips from full-length recordings
-* **Tools to visualize your recorded bird data** and analyze trends
-* **Live audio stream and spectrogram**
-* **Automatic disk space management** that periodically purges old audio files
-* [BirdWeather](https://app.birdweather.com) integration -- you can request a BirdWeather ID from BirdNET-Pi's "Tools" > "Settings" page
-* Web interface access to all data and logs provided by [Caddy](https://caddyserver.com)
-* [GoTTY](https://github.com/yudai/gotty) and [GoTTY x86](https://github.com/sorenisanerd/gotty) Web Terminal
-* [Tiny File Manager](https://tinyfilemanager.github.io/)
-* FTP server included
-* SQLite3 Database
-* [Adminer](https://www.adminer.org/) database maintenance
-* [phpSysInfo](https://github.com/phpsysinfo/phpsysinfo)
-* [Apprise Notifications](https://github.com/caronc/apprise) supporting 90+ notification platforms
-* Localization supported
+### Upstream Improvements Included (from Nachtzuster & Community)
+
+- Debian Bookworm and Raspberry Pi OS Trixie support
+- Consolidated analysis, extraction, and server pipeline for greater stability on busy installations
+- Updated `tflite_runtime` (2.17.1) for faster inference
+- Daemonized `daily_plot.py` (`chart_viewer`) to eliminate slow cold-start overhead
+- Support for the Species Range Model V2.4 – V2
+- Daily charts covering all detected species (not limited to top/bottom 10) and swipe gestures (by `@croisez`)
+- Backup & Restore scripts, updated Apprise library (90+ notification targets), and optional `tmpfs` storage for transient audio files
+
+> **Note:** Already running Nachtzuster's fork? Jump straight to the [Migrating](#migrating) section below.
+
+---
+
+## How It Works
+
+BirdNET-Pi is built on the [BirdNET framework](https://github.com/kahst/BirdNET-Analyzer) by [**@kahst**](https://github.com/kahst) (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>) and uses [pre-built TFLite binaries](https://github.com/PINTO0309/TensorflowLite-bin) by [**@PINTO0309**](https://github.com/PINTO0309). Connected to a USB microphone or sound card, your Raspberry Pi listens continuously, analyzes audio segments locally in real time, extracts matching clips with spectrograms, logs everything to SQLite, and can optionally share live detections with the global [BirdWeather](https://app.birdweather.com) network.
+
+---
+
+## Interface Tour (Desktop & Mobile)
+
+> *All screenshots below were captured from a live BirdNET-Pi station with personal station details omitted.*
+
+### Dashboard & Navigation
+
+The home screen gives you an immediate pulse of the station — all-time totals, today's detections, last-hour activity, species counts, and the most recent detections with thumbnail spectrograms and confidence badges. The slide-out drawer keeps every tool, species list, and live feed one tap away.
+
+| Desktop Dashboard | Navigation Drawer |
+| :---: | :---: |
+| ![Desktop Dashboard](docs/screenshots/home_desktop.png) | ![Navigation Drawer](docs/screenshots/drawer.png) |
+
+### Recordings Archive (By Date, By Species, By Period)
+
+Browse your station's archive chronologically by day (grouped either by species or by hour), across all time by species, or across custom date/time windows — including overnight ranges for nocturnal flight calls.
+
+- Each species row shows its total detections along with a breakdown of classified vocalizations (**All | Song | Flight Call | Call**) whenever the WP vocalization cap is active.
+- Expanding a species loads recordings progressively in chunks of 30, displaying individual vocalization badges right on each row.
+- The **By Period** view adds instant vocalization filter chips alongside species, date, and time-of-day selectors.
+
+| Recordings — By Date (Expanded Species) | Recordings — By Period (With Vocalization Filters) |
+| :---: | :---: |
+| ![Recordings By Date](docs/screenshots/recordings_date.png) | ![Recordings By Period](docs/screenshots/recordings_period.png) |
+
+### Species Trends & Weather Correlation
+
+Pick any species and date range to study its behavior over time:
+
+- **Species Overview & Vocalization Breakdown**: All-time and period totals, first/last seen dates, external reference links, and an interactive **Vocalizations in period** bar with filter chips (**All / Song / Flight Call / Call**) that filter every chart on the page at once.
+- **24-Hour Rose Chart & Day/Night Weather Radar**: See at a glance when a species peaks during the day and how clear, cloudy, foggy, rainy, or stormy conditions affect daytime vs. nocturnal activity.
+- **Daily Timeline & Density Heatmap**: Overlay daily temperature and wind speed, switch the bar chart between **Total** and **By vocalization** stacked bars, and inspect seasonal shifts against astronomical **sunrise and sunset** curves.
+
+![Trends Overview and Vocalization Breakdown](docs/screenshots/trends_overview.png)
+
+| 24h Rose Chart & Weather Radar | Stacked Daily Timeline & Sunrise/Sunset Heatmap |
+| :---: | :---: |
+| ![Trends Rose and Radar](docs/screenshots/trends_charts.png) | ![Trends Timeline and Heatmap](docs/screenshots/trends_timeline_heatmap.png) |
+
+### Daily, Weekly & Monthly Charts
+
+Interactive reports combine detection totals, percentage deltas, newly spotted species pills, hourly Open-Meteo weather icons (temperature, wind direction, and wind speed), and an hourly species activity grid.
+
+![Daily Charts and Weather Strip](docs/screenshots/charts_daily.png)
+
+### Mobile Experience
+
+The entire web UI adapts naturally to phone screens — handy for checking detections from the garden or verifying a rare call on the spot. Tapping any detection opens a full detail sheet with a high-resolution spectrogram, audio playback, vocalization confidence, and quick actions (**Delete**, **Change ID**, **Protect/Lock**, and **Download**).
+
+<p align="center">
+  <img src="docs/screenshots/home_mobile.png" width="23%" alt="Mobile Dashboard" />
+  <img src="docs/screenshots/recordings_mobile.png" width="23%" alt="Mobile Recordings" />
+  <img src="docs/screenshots/detail_sheet_mobile.png" width="23%" alt="Mobile Detection Detail Sheet" />
+  <img src="docs/screenshots/trends_mobile.png" width="23%" alt="Mobile Trends" />
+</p>
+
+---
+
+## Full Feature List
+
+- **24/7 Local Audio Analysis**: Continuous recording and real-time classification with BirdNET+ V3.0 (FP16 / Pruned) or legacy BirdNET V2.4 / 6K models.
+- **Automatic Clip Extraction & Disk Management**: Saves audio clips and spectrograms for confirmed detections, with configurable retention and automatic disk-space purging.
+- **Species Lists & Filtering**: Inclusion lists, exclusion lists, and whitelists manageable directly from the web UI, alongside geographic range filtering (Geomodel V3.0.4 / V2.4).
+- **Vocalization Tagging (Western Palearctic)**: Optional ONNX classifier tagging detections as `Song`, `Flight Call`, or `Call` without altering species statistics.
+- **Live Monitoring**: Real-time audio streaming and live browser spectrogram, plus a streaming Analysis Log viewer.
+- **Weather & Ecological Analytics**: Automated [Open-Meteo](https://open-meteo.com/) weather logging correlated with detections across charts and species trends.
+- **Exports & Citizen Science**: One-click [eBird](https://ebird.org) daily checklist + recordings wizard, CSV export, async daily ZIP archive generator, and [BirdWeather](https://app.birdweather.com) upload support.
+- **Notifications**: Built-in [Apprise](https://github.com/caronc/apprise) integration supporting 90+ notification platforms (Telegram, Pushover, Discord, Email, Home Assistant, and more).
+- **Internationalization**: 20 UI languages in the Flutter frontend, plus localized bird common names across 35+ languages via the BirdNET+ V3.0 label table and community `l18n` dictionaries (credits to [@patlevin](https://github.com/patlevin) and Wikipedia).
+- **Included Admin Stack**: [Caddy](https://caddyserver.com) web server, SQLite3 database, [Adminer](https://www.adminer.org/) DB manager, [Tiny File Manager](https://tinyfilemanager.github.io/), [phpSysInfo](https://github.com/phpsysinfo/phpsysinfo), [GoTTY](https://github.com/yudai/gotty) / [GoTTY x86](https://github.com/sorenisanerd/gotty) Web Terminal, and FTP server.
+
+---
 
 ## Requirements
-* A Raspberry Pi 5, Raspberry 4B, Raspberry Pi 400, Raspberry Pi 3B+, or Raspberry Pi 0W2 (The 3B+ and 0W2 must run on RaspiOS-ARM64-**Lite**)
-* An SD Card with the **_64-bit version of RaspiOS_** installed (please use Trixie) -- Lite is recommended, but the installation works on RaspiOS-ARM64-Full as well. Downloads available within the [Raspberry Pi Imager](https://www.raspberrypi.com/software/).
-* A USB Microphone or Sound Card
+
+- **Hardware**: Raspberry Pi 5, Raspberry Pi 4B, Raspberry Pi 400, Raspberry Pi 3B+, or Raspberry Pi Zero 2 W *(3B+ and Zero 2 W must use 64-bit Lite)*
+- **Operating System**: A microSD card running **64-bit Raspberry Pi OS** (Trixie or Bookworm; Lite is recommended, though Desktop works too). Download via [Raspberry Pi Imager](https://www.raspberrypi.com/software/).
+- **Audio Input**: A USB microphone or USB sound card with an external microphone.
+
+---
 
 ## Installation
-[A comprehensive installation guide is available here](https://github.com/mcguirepr89/BirdNET-Pi/wiki/Installation-Guide). This guide is slightly out-dated: make sure to pick Bookworm, also the curl command is still pointing to mcguirepr89's repo.
 
-Please note that installing BirdNET-Pi on top of other servers is not supported. If this is something that you require, please open a discussion for your idea and inquire about how to contribute to development.
+> **Important:** Installing BirdNET-Pi alongside other web servers or services on the same OS image is not supported. Start from a clean Raspberry Pi OS 64-bit image.
 
-[Raspberry Pi 3B[+] and 0W2 installation guide available here](https://github.com/mcguirepr89/BirdNET-Pi/wiki/RPi0W2-Installation-Guide)
+Helpful reference guides from the original project:
+- [General Installation Guide](https://github.com/mcguirepr89/BirdNET-Pi/wiki/Installation-Guide) *(note: pick 64-bit Bookworm/Trixie and use the `curl` command below pointing to this fork)*
+- [Raspberry Pi 3B+ and Zero 2 W Installation Guide](https://github.com/mcguirepr89/BirdNET-Pi/wiki/RPi0W2-Installation-Guide)
 
-The system can be installed with:
-```
+Run the installer on your Raspberry Pi:
+
+```bash
 curl -s https://raw.githubusercontent.com/simogogo/BirdNET-Pi/main/newinstaller.sh | bash
 ```
-The installer takes care of any and all necessary updates, so you can run that as the very first command upon the first boot, if you'd like.
 
-The installation creates a log in `$HOME/installation-$(date "+%F").txt`.
-## Access
-The BirdNET-Pi can be accessed from any web browser on the same network:
-- http://birdnetpi.local OR your Pi's IP address
-- Default Basic Authentication Username: birdnet
-- Password is empty by default. Set this in "Tools" > "Settings" > "Advanced Settings"
+The script handles system updates and dependencies automatically, so you can run it right after first boot. An installation log is written to `$HOME/installation-$(date "+%F").txt`.
 
-Please take a look at the [wiki](https://github.com/mcguirepr89/BirdNET-Pi/wiki) and [discussions](https://github.com/mcguirepr89/BirdNET-Pi/discussions) for information on
-- [BirdNET-Pi's Deep Convolutional Neural Network(s)](https://github.com/mcguirepr89/BirdNET-Pi/wiki/BirdNET-Pi:-some-theory-on-classification-&-some-practical-hints)
-- [making your installation public](https://github.com/mcguirepr89/BirdNET-Pi/wiki/Sharing-Your-BirdNET-Pi)
-- [backing up and restoring your database](https://github.com/mcguirepr89/BirdNET-Pi/wiki/Backup-and-Restore-the-Database)
-- [adjusting your sound card settings](https://github.com/mcguirepr89/BirdNET-Pi/wiki/Adjusting-your-sound-card)
-- [suggested USB microphones](https://github.com/mcguirepr89/BirdNET-Pi/discussions/39)
-- [building your own microphone](https://github.com/DD4WH/SASS/wiki/Stereo--(Mono)-recording-low-noise-low-cost-system)
-- [privacy concerns and options](https://github.com/mcguirepr89/BirdNET-Pi/discussions/166)
-- [beta testing](https://github.com/mcguirepr89/BirdNET-Pi/discussions/11)
-- [and more!](https://github.com/mcguirepr89/BirdNET-Pi/discussions)
+---
 
+## Accessing the Web Interface
 
-## Updating 
+Once installed, open any browser on the same local network and go to:
 
-Use the web interface and go to "Tools" > "System Controls" > "Update". If you encounter any issues with that, or suspect that the update did not work for some reason, please save its output and post it in an issue where we can help.
+- `http://birdnetpi.local` (or your Raspberry Pi's IP address)
+- **Default username**: `birdnet`
+- **Default password**: empty — set a password in **Settings → Advanced Settings** as soon as you're up and running.
+
+To switch the language of detected bird names, go to **Settings → Basic Settings** and choose your preferred **Database Language**.
+
+---
+
+## Updating
+
+From the web interface, open **System Tools → Update**. If anything goes wrong during an update, save the output log and open an issue so we can take a look.
+
+---
 
 ## Backup and Restore
-Web feature has not yet been migrated to flutter. Please use the command line to backup/restore
 
-To backup:
-```commandline
-./scripts/backup_data.sh -a backup -f /mnt/birds/backup-2024-07-09.tar
-```
-To restore:
-```commandline
+Full backup and restore is handled via the command-line script:
+
+```bash
+# Create a backup archive
+./scripts/backup_data.sh -a backup -f /mnt/birds/backup-$(date "+%F").tar
+
+# Restore from an archive
 ./scripts/backup_data.sh -a restore -f /mnt/birds/backup-2024-07-09.tar
 ```
 
-## x86_64 support
-x86_64 support is mainly there for developers or otherwise more Linux savvy people.
-That being said, some pointers:
-- Use Debian 12 or 13
-- The user needs passwordless sudo
+---
 
-For Proxmox, a user has reported adding this in their `cpu-models.conf`, in order for the custom TFLite build to work.
+## Migrating from Another BirdNET-Pi Fork
+
+Before switching repositories, make sure your current installation is up to date and **take a full backup** (a backup is also the only clean way to roll back).
+
+> **OS note:** Upgrading an existing Bullseye installation in-place to Bookworm/Trixie is not recommended. If you are moving to a newer Raspberry Pi OS release, start from a fresh image and restore your backup.
+
+To switch an existing installation to this fork:
+
+```bash
+cd ~/BirdNET-Pi
+git remote remove origin
+git remote add origin https://github.com/simogogo/BirdNET-Pi.git
+./scripts/update_birdnet.sh
 ```
+
+---
+
+## x86_64 Support
+
+Running BirdNET-Pi on `x86_64` Linux is supported primarily for developers and experienced Linux users:
+
+- Use **Debian 12 or 13**
+- Ensure your user has **passwordless `sudo`**
+
+If you run inside **Proxmox**, users have reported needing the following CPU model configuration in `cpu-models.conf` for the custom TFLite build:
+
+```text
 cpu-model: BirdNet
     flags +sse4.1
     reported-model host
 ```
 
+---
+
+## Docker & Home Assistant
+
+BirdNET-Pi can also be deployed via community container packages maintained by `@alexbelgium`:
+
+- **Home Assistant Add-on**: [alexbelgium/hassio-addons — birdnet-pi](https://github.com/alexbelgium/hassio-addons/blob/master/birdnet-pi/README.md)
+- **Standalone Docker Container**: [README_standalone.md](https://github.com/alexbelgium/hassio-addons/blob/master/birdnet-pi/README_standalone.md)
+
+---
+
 ## Uninstallation
-```
+
+```bash
 /usr/local/bin/uninstall.sh && cd ~ && rm -drf BirdNET-Pi
 ```
-## Migrating
-Before switching, make sure your installation is fully up-to-date. Also make sure to have a backup, that is also the only way to get back to the original BirdNET-Pi.
-Please note that upgrading your underlying OS to Bookworm is not going to work. Please stick to Bullseye. If you do want Bookworm, you need to start from a fresh install and copy back your data. (remember the backup!)
 
-Run these commands to migrate to this repo:
-```
-git remote remove origin
-git remote add origin https://github.com/simogogo/BirdNET-Pi.git
-./scripts/update_birdnet.sh
-```
-## Troubleshooting and Ideas
-*Hint: A lot of weird problems can be solved by simply restarting the core services. Do this from the web interface "Tools" > "Services" > "Restart Services"
-Having trouble or have an idea? *Submit an issue for trouble* and a *discussion for ideas*. Please do *not* submit an issue as a discussion -- the issue tracker solicits information that is needed for anyone to help -- discussions are *not for issues*.
+---
 
-PLEASE search the repo for your issue before creating a new one. This repo has nothing to do with the validity of the detection results, so please do not start any issues around "False positives."
+## Troubleshooting, Wiki & Community
 
-## Sharing
-Please join a Discussion!! and please join [BirdWeather!!](https://app.birdweather.com)
-I hope that if you find BirdNET-Pi has been worth your time, you will share your setup, results, customizations, etc. [HERE](https://github.com/mcguirepr89/BirdNET-Pi/discussions/69) and will consider [making your installation public](https://github.com/mcguirepr89/BirdNET-Pi/wiki/Sharing-Your-BirdNET-Pi).
+- **Quick tip:** Many transient hiccups resolve themselves after restarting core services from **System Tools → Services → Restart Services**.
+- **Issues vs. Discussions:** Please search existing issues before opening a new one, use **Issues** for bugs, and **Discussions** for ideas or setup questions. Please do not open bug reports about individual acoustic false positives — detection accuracy is determined by the underlying BirdNET models.
+- **Helpful Wiki & Community Resources**:
+  - [How BirdNET-Pi's Deep Neural Networks Work](https://github.com/mcguirepr89/BirdNET-Pi/wiki/BirdNET-Pi:-some-theory-on-classification-&-some-practical-hints)
+  - [Sharing Your BirdNET-Pi Publicly](https://github.com/mcguirepr89/BirdNET-Pi/wiki/Sharing-Your-BirdNET-Pi)
+  - [Backing Up and Restoring the Database](https://github.com/mcguirepr89/BirdNET-Pi/wiki/Backup-and-Restore-the-Database)
+  - [Adjusting Your Sound Card](https://github.com/mcguirepr89/BirdNET-Pi/wiki/Adjusting-your-sound-card)
+  - [Suggested USB Microphones](https://github.com/mcguirepr89/BirdNET-Pi/discussions/39) & [DIY Low-Noise Microphone Guide](https://github.com/DD4WH/SASS/wiki/Stereo--(Mono)-recording-low-noise-low-cost-system)
+  - [Privacy Options](https://github.com/mcguirepr89/BirdNET-Pi/discussions/166)
+  - [Share Your Setup & Results](https://github.com/mcguirepr89/BirdNET-Pi/discussions/69) and join [BirdWeather](https://app.birdweather.com)!
 
-## Homeassistant addon
+### Further Reading & Community Showcases
 
-BirdNET-Pi can also be run as a [Homeassistant](https://www.home-assistant.io/) addon through docker.
-For more information : https://github.com/alexbelgium/hassio-addons/blob/master/birdnet-pi/README.md
-
-## Docker
-
-BirdNET-Pi can also be run as as a docker container.
-For more information : https://github.com/alexbelgium/hassio-addons/blob/master/birdnet-pi/README_standalone.md
-
-## Cool Links
-
-- [Marie Lelouche's <i>Out of Spaces</i>](https://www.lestanneries.fr/exposition/marie-lelouche-out-of-spaces/) using BirdNET-Pi in post-sculpture VR! [Press Kit](https://github.com/mcguirepr89/BirdNET-Pi-assets/blob/main/dp_out_of_spaces_marie_lelouche_digital_05_01_22.pdf)
-- [Research on noded BirdNET-Pi networks for farming](https://github.com/mcguirepr89/BirdNET-Pi-assets/blob/main/G23_Report_ModelBasedSysEngineering_FarmMarkBirdDetector_V1__Copy_.pdf)
+- [Marie Lelouche's *Out of Spaces*](https://www.lestanneries.fr/exposition/marie-lelouche-out-of-spaces/) — BirdNET-Pi in post-sculpture VR ([Press Kit](https://github.com/mcguirepr89/BirdNET-Pi-assets/blob/main/dp_out_of_spaces_marie_lelouche_digital_05_01_22.pdf))
+- [Research on Noded BirdNET-Pi Networks for Farming](https://github.com/mcguirepr89/BirdNET-Pi-assets/blob/main/G23_Report_ModelBasedSysEngineering_FarmMarkBirdDetector_V1__Copy_.pdf)
 - [PixCams Build Guide](https://pixcams.com/building-a-birdnet-pi-real-time-acoustic-bird-id-station/)
-- [Core-Electronics](https://core-electronics.com.au/projects/bird-calls-raspberry-pi) Build Article
+- [Core Electronics Build Article](https://core-electronics.com.au/projects/bird-calls-raspberry-pi)
 - [RaspberryPi.com Blog Post](https://www.raspberrypi.com/news/classify-birds-acoustically-with-birdnet-pi/)
-- [MagPi Issue 119 Showcase Article](https://magpi.raspberrypi.com/issues/119/pdf)
+- [The MagPi Issue 119 Showcase Article](https://magpi.raspberrypi.com/issues/119/pdf)
 
+---
 
-### Internationalization:
-The bird names are in English by default, but other localized versions are available thanks to the wonderful efforts of [@patlevin](https://github.com/patlevin) and Wikipedia. Use the web interface's "Tools" > "Settings" > "Basic settings" and select your "Database Language" to have the detections in your language.
+## License & Credits
 
+BirdNET-Pi is distributed under the terms in [LICENSE](LICENSE) (see also the original [mcguirepr89/BirdNET-Pi LICENSE](https://github.com/mcguirepr89/BirdNET-Pi/blob/main/LICENSE)) and relies on [BirdNET-Analyzer](https://github.com/kahst/BirdNET-Analyzer), licensed under **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**. **Commercial use is strictly prohibited.**
 
-
-## Screenshots
-Coming soon, but give this project a try, You'll be surprised!
-
-
-## :thinking:
-Are you a lucky ducky with a spare Raspberry Pi? [Try Folding@home!](https://foldingathome.org/)
+Got a spare Raspberry Pi sitting on a shelf? Consider donating spare compute to [Folding@home](https://foldingathome.org/).
