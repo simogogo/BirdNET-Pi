@@ -64,11 +64,13 @@ BirdNET-Pi is built on the [BirdNET framework](https://github.com/kahst/BirdNET-
 
 ### Dashboard & Navigation
 
-The home screen gives you an immediate pulse of the station — all-time totals, today's detections, last-hour activity, species counts, and the most recent detections with thumbnail spectrograms and confidence badges. The slide-out drawer keeps every tool, species list, and live feed one tap away.
+The home screen brings the entire station's live pulse onto one scrollable view: all-time and daily summary counters, recent detections with spectrograms and confidence badges, the **24-hour species distribution heatmap** aligned with hourly Open-Meteo weather icons, the **Long Duration False Color Spectrogram (LDFCS)**, and the live **Current Analysis (15s)** spectrogram at the bottom.
 
-| Desktop Dashboard | Navigation Drawer |
-| :---: | :---: |
-| ![Desktop Dashboard](docs/screenshots/home_desktop.png) | ![Navigation Drawer](docs/screenshots/drawer.png) |
+![Full Desktop Dashboard](docs/screenshots/home_desktop.png)
+
+The slide-out drawer keeps every tool, species list, and live feed one tap away:
+
+![Navigation Drawer](docs/screenshots/drawer.png)
 
 ### Recordings Archive (By Date, By Species, By Period)
 
