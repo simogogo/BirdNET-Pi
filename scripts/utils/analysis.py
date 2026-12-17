@@ -61,6 +61,13 @@ def readAudioData(path, overlap, sample_rate, chunk_duration):
     return chunks
 
 
+def is_geo_filter_enabled(conf=None):
+    if conf is None:
+        conf = get_settings()
+    raw = str(conf.get('GEO_FILTER_ENABLED', '1') or '1').strip().lower()
+    return raw not in ('0', 'false', 'no', 'off')
+
+
 def analyzeAudioData(chunks, overlap, lat, lon, week):
     detections = []
     model = load_global_model()
@@ -68,8 +75,12 @@ def analyzeAudioData(chunks, overlap, lat, lon, week):
     start = time.time()
     log.info('ANALYZING AUDIO...')
 
-    model.set_meta_data(lat, lon, week)
-    predicted_species_list = model.get_species_list()
+    if is_geo_filter_enabled():
+        model.set_meta_data(lat, lon, week)
+        predicted_species_list = model.get_species_list()
+    else:
+        model.set_meta_data(-1, -1, -1)
+        predicted_species_list = []
 
     # Parse every chunk
     chunk_vocs = []

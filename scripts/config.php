@@ -74,6 +74,7 @@ if(isset($_GET["latitude"])){
   $timezone = $_GET["timezone"];
   $model = $_GET["model"];
   $sf_thresh = $_GET["sf_thresh"];
+  $geo_filter_enabled = isset($_GET['geo_filter_enabled']) ? 1 : 0;
   if(isset($_GET['data_model_version'])) {
     $data_model_version = 2;
   } else {
@@ -163,6 +164,11 @@ if(isset($_GET["latitude"])){
   $contents = preg_replace("/APPRISE_MINIMUM_SECONDS_BETWEEN_NOTIFICATIONS_PER_SPECIES=.*/", "APPRISE_MINIMUM_SECONDS_BETWEEN_NOTIFICATIONS_PER_SPECIES=$minimum_time_limit", $contents);
   $contents = preg_replace("/MODEL=.*/", "MODEL=$model", $contents);
   $contents = preg_replace("/SF_THRESH=.*/", "SF_THRESH=$sf_thresh", $contents);
+  if (preg_match("/^GEO_FILTER_ENABLED=.*/m", $contents)) {
+    $contents = preg_replace("/^GEO_FILTER_ENABLED=.*/m", "GEO_FILTER_ENABLED=$geo_filter_enabled", $contents);
+  } else {
+    $contents .= "\nGEO_FILTER_ENABLED=$geo_filter_enabled\n";
+  }
   $contents = preg_replace("/DATA_MODEL_VERSION=.*/", "DATA_MODEL_VERSION=$data_model_version", $contents);
   if (preg_match("/^WP_VOCALIZATION_ENABLED=.*/m", $contents)) {
     $contents = preg_replace("/^WP_VOCALIZATION_ENABLED=.*/m", "WP_VOCALIZATION_ENABLED=$wp_vocalization_enabled", $contents);
@@ -306,6 +312,8 @@ function sendTestNotification(e) {
         <input name="wp_voc_min_conf" type="number" style="width:4.5em;" min="0.35" max="0.95" step="0.05" value="<?php echo htmlspecialchars($config['WP_VOC_MIN_CONF'] ?? '0.65'); ?>"/>
       </div>
       <span <?php if($config['MODEL'] == "BirdNET_6K_GLOBAL_MODEL") { ?>style="display: none"<?php } ?> id="soft">
+      <input type="checkbox" id="geo_filter_enabled" name="geo_filter_enabled" <?php if(($config['GEO_FILTER_ENABLED'] ?? '1') != '0') { echo "checked"; } ?> >
+      <label for="geo_filter_enabled">Geographic &amp; Seasonal Filter (Geomodel)</label><br>
       <input type="checkbox" name="data_model_version" <?php if($config['DATA_MODEL_VERSION'] == 2) { echo "checked"; };?> >
       <label for="data_model_version">Species range model V2.4 - V2</label>  [ <a target="_blank" href="https://github.com/kahst/BirdNET-Analyzer/discussions/234">Info here</a> ]<br>
       <label for="sf_thresh">Species Occurrence Frequency Threshold [0.0005, 0.99]: </label>

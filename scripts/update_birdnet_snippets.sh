@@ -78,6 +78,10 @@ if ! grep -E '^DATA_MODEL_VERSION=' /etc/birdnet/birdnet.conf &>/dev/null;then
     echo "DATA_MODEL_VERSION=1" >> /etc/birdnet/birdnet.conf
 fi
 
+if ! grep -E '^GEO_FILTER_ENABLED=' /etc/birdnet/birdnet.conf &>/dev/null;then
+    echo "GEO_FILTER_ENABLED=1" >> /etc/birdnet/birdnet.conf
+fi
+
 if ! grep -E '^WP_VOCALIZATION_ENABLED=' /etc/birdnet/birdnet.conf &>/dev/null;then
     echo "WP_VOCALIZATION_ENABLED=0" >> /etc/birdnet/birdnet.conf
 fi

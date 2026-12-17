@@ -1789,6 +1789,7 @@ function handle_config($method, $id = null)
             'FLICKR_FILTER_EMAIL' => '',
             'APPRISE_MINIMUM_SECONDS_BETWEEN_NOTIFICATIONS_PER_SPECIES' => '0',
             'SF_THRESH' => '0.03',
+            'GEO_FILTER_ENABLED' => '1',
             'DATA_MODEL_VERSION' => '1',
             'V3_EXTRA_CLASSES' => '',
             'V3_CHUNK_DURATION' => '3',
@@ -1880,6 +1881,7 @@ function handle_config($method, $id = null)
             'FLICKR_FILTER_EMAIL',
             'APPRISE_MINIMUM_SECONDS_BETWEEN_NOTIFICATIONS_PER_SPECIES',
             'SF_THRESH',
+            'GEO_FILTER_ENABLED',
             'DATA_MODEL_VERSION',
             'V3_EXTRA_CLASSES',
             'V3_CHUNK_DURATION',
@@ -1944,7 +1946,7 @@ function handle_config($method, $id = null)
                 if ($valNum < 20) $valNum = 20;
                 if ($valNum > 99) $valNum = 99;
                 $value = (string) $valNum;
-            } elseif ($key === 'WP_VOCALIZATION_ENABLED') {
+            } elseif ($key === 'WP_VOCALIZATION_ENABLED' || $key === 'GEO_FILTER_ENABLED') {
                 $value = in_array(strtolower(trim((string) $value)), ['1', 'true', 'yes', 'on'], true) ? '1' : '0';
             } elseif ($key === 'WP_VOC_MIN_CONF') {
                 $valNum = (float) str_replace(',', '.', (string) $value);
