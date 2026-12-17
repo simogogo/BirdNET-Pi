@@ -7,7 +7,7 @@ import subprocess
 
 import numpy as np
 
-from .helpers import get_settings, get_model_labels, is_v3_model, BASE_PATH, MODEL_PATH
+from .helpers import get_settings, get_model_labels, is_v3_model, load_v3_labels_rows, BASE_PATH, MODEL_PATH
 
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
 os.environ['CUDA_VISIBLE_DEVICES'] = ''
@@ -430,10 +430,12 @@ class GeoModelV3:
         self._mdata_params = None
         self._mdata = None
         self._probs_by_sci = None
+        self._probs_by_code = None
         self.modeled_species = set()
         self.session = None
         self._input_name = None
-        self._geo_sci_names = []
+        self._geo_entries = []
+        self._v3_sci_to_ebird = {}
 
         onnx_path = os.path.join(MODEL_PATH, f'{self.model_name}.onnx')
         labels_path = os.path.join(MODEL_PATH, self.labels_file)
@@ -447,15 +449,34 @@ class GeoModelV3:
             log.warning('Geomodel V3.0 files not found in %s; species range filtering disabled.', MODEL_PATH)
             return
 
+        geo_codes = set()
         with open(labels_path, encoding='utf-8') as f:
             for line in f:
                 line = line.strip()
                 if not line:
                     continue
                 parts = line.split('\t')
-                sci = parts[1] if len(parts) >= 2 else parts[0].split('_')[0]
-                self._geo_sci_names.append(sci)
-        self.modeled_species = set(self._geo_sci_names)
+                if len(parts) >= 2:
+                    code = parts[0].strip()
+                    sci = parts[1].strip()
+                else:
+                    code = ''
+                    sci = parts[0].split('_')[0].strip()
+                self._geo_entries.append((code, sci))
+                if code:
+                    geo_codes.add(code)
+                self.modeled_species.add(sci)
+
+        try:
+            for row in load_v3_labels_rows():
+                sci = (row.get('scientific_name') or '').strip()
+                code = (row.get('ebird_code') or '').strip()
+                if sci and code:
+                    self._v3_sci_to_ebird[sci] = code
+                    if code in geo_codes:
+                        self.modeled_species.add(sci)
+        except Exception as exc:
+            log.warning('Could not load V3 eBird code mapping for Geomodel fallback: %s', exc)
 
         sess_opts = ort.SessionOptions()
         sess_opts.intra_op_num_threads = min(2, os.cpu_count() or 1)
@@ -472,19 +493,22 @@ class GeoModelV3:
         if self._mdata_params != (lat, lon, week):
             self._mdata = None
             self._probs_by_sci = None
+            self._probs_by_code = None
         self._mdata_params = (lat, lon, week)
 
     def _run_inference(self):
         if self._probs_by_sci is not None:
-            return self._probs_by_sci
+            return self._probs_by_sci, self._probs_by_code
         if self.session is None or self._mdata_params is None:
             self._probs_by_sci = {}
-            return self._probs_by_sci
+            self._probs_by_code = {}
+            return self._probs_by_sci, self._probs_by_code
 
         lat, lon, week = self._mdata_params
         if lat == -1 or lon == -1:
             self._probs_by_sci = {}
-            return self._probs_by_sci
+            self._probs_by_code = {}
+            return self._probs_by_sci, self._probs_by_code
 
         week48 = self._iso_week_to_48(week)
         if week48 == 0:
@@ -500,20 +524,31 @@ class GeoModelV3:
             sample = np.array([[lat, lon, week48]], dtype=np.float32)
             probs = self.session.run(None, {self._input_name: sample})[0][0]
 
-        self._probs_by_sci = dict(zip(self._geo_sci_names, probs.tolist()))
-        return self._probs_by_sci
+        probs_by_sci = {}
+        probs_by_code = {}
+        for (code, sci), p in zip(self._geo_entries, probs.tolist()):
+            probs_by_sci[sci] = p
+            if code:
+                probs_by_code[code] = p
+
+        self._probs_by_sci = probs_by_sci
+        self._probs_by_code = probs_by_code
+        return self._probs_by_sci, self._probs_by_code
 
     def get_species_list_details(self, labels):
         if self._mdata is None:
-            probs_by_sci = self._run_inference()
-            if not probs_by_sci:
+            probs_by_sci, probs_by_code = self._run_inference()
+            if not probs_by_sci and not probs_by_code:
                 self._mdata = []
                 return self._mdata
 
             results = []
             for label in labels:
                 sci = label.split('_')[0]
-                prob = probs_by_sci.get(sci, 0.0)
+                prob = probs_by_sci.get(sci)
+                if prob is None:
+                    ebird_code = self._v3_sci_to_ebird.get(sci)
+                    prob = probs_by_code.get(ebird_code, 0.0) if ebird_code else 0.0
                 if prob >= self._sf_thresh:
                     results.append((prob, label))
             results.sort(key=lambda x: x[0], reverse=True)
