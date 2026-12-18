@@ -59,25 +59,97 @@ if ($zip->open($finalZipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== tr
     exit(1);
 }
 
+/**
+ * Estrae il nome file/cartella in modo sicuro per UTF-8 (evitando path traversal
+ * e il bug di basename() su caratteri non-ASCII iniziali con locale C).
+ */
+function safe_utf8_segment($value) {
+    $value = str_replace(["\0", '\\'], ['', '/'], (string) $value);
+    $parts = explode('/', $value);
+    $segment = trim(end($parts));
+    if ($segment === '' || $segment === '.' || $segment === '..') {
+        return '';
+    }
+    return $segment;
+}
+
+/**
+ * Sanitizza il nome cartella specie preservando caratteri Unicode (es. accenti come "Luì_piccolo").
+ */
+function sanitize_species_dir($species) {
+    $segment = safe_utf8_segment($species);
+    if ($segment === '') {
+        return 'Unknown_Species';
+    }
+    $clean = preg_replace('/[^\p{L}\p{M}\p{N}_ .\-()’]/u', '_', $segment);
+    if ($clean === null || $clean === '' || $clean === '.' || $clean === '..') {
+        return 'Unknown_Species';
+    }
+    return $clean;
+}
+
 $addedFiles = 0;
 
 if ($batchId && file_exists($batchFile)) {
     $filesToZip = json_decode(file_get_contents($batchFile), true);
+    $diskFileIndex = null;
     if (is_array($filesToZip)) {
         foreach ($filesToZip as $item) {
-            $filename = $item['filename'] ?? '';
+            $filename = safe_utf8_segment($item['filename'] ?? '');
+            if ($filename === '') {
+                continue;
+            }
             $species = $item['species'] ?? 'Unknown_Species';
-            $safeSpecies = preg_replace('/[^a-zA-Z0-9_ -]/', '_', $species);
+            $safeSpecies = sanitize_species_dir($species);
 
             $sourcePath = "{$audioDir}/{$safeSpecies}/{$filename}";
             if (file_exists($sourcePath)) {
                 $zip->addFile($sourcePath, "{$safeSpecies}/{$filename}");
                 $addedFiles++;
+                continue;
             }
-            else {
-                $flatSourcePath = "{$audioDir}/{$filename}";
-                if (file_exists($flatSourcePath)) {
-                    $zip->addFile($flatSourcePath, "{$safeSpecies}/{$filename}");
+
+            $flatSourcePath = "{$audioDir}/{$filename}";
+            if (file_exists($flatSourcePath)) {
+                $zip->addFile($flatSourcePath, "{$safeSpecies}/{$filename}");
+                $addedFiles++;
+                continue;
+            }
+
+            // Fallback: cerca il file nelle sottocartelle reali di $audioDir
+            if ($diskFileIndex === null && is_dir($audioDir)) {
+                $diskFileIndex = [];
+                $dirs = scandir($audioDir);
+                if (is_array($dirs)) {
+                    foreach ($dirs as $dir) {
+                        if ($dir === '.' || $dir === '..') {
+                            continue;
+                        }
+                        $dirPath = "{$audioDir}/{$dir}";
+                        if (!is_dir($dirPath)) {
+                            continue;
+                        }
+                        $dirFiles = scandir($dirPath);
+                        if (!is_array($dirFiles)) {
+                            continue;
+                        }
+                        foreach ($dirFiles as $f) {
+                            if ($f === '.' || $f === '..') {
+                                continue;
+                            }
+                            if (!isset($diskFileIndex[$f])) {
+                                $diskFileIndex[$f] = $dir;
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (is_array($diskFileIndex) && isset($diskFileIndex[$filename])) {
+                $matchedDir = $diskFileIndex[$filename];
+                $matchedPath = "{$audioDir}/{$matchedDir}/{$filename}";
+                if (file_exists($matchedPath)) {
+                    $zip->addFile($matchedPath, "{$matchedDir}/{$filename}");
                     $addedFiles++;
                 }
             }
@@ -86,6 +158,7 @@ if ($batchId && file_exists($batchFile)) {
 }
 else {
     // Standard full day export logic
+    $allowedExts = ['wav', 'flac', 'mp3', 'ogg', 'm4a'];
     if (is_dir($audioDir)) {
         $speciesDirs = scandir($audioDir);
         foreach ($speciesDirs as $species) {
@@ -97,7 +170,8 @@ else {
                 foreach ($files as $file) {
                     if ($file === '.' || $file === '..')
                         continue;
-                    if (substr($file, -4) === '.wav' || substr($file, -5) === '.flac' || substr($file, -4) === '.mp3') {
+                    $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+                    if (in_array($ext, $allowedExts, true)) {
                         $zip->addFile("{$speciesPath}/{$file}", "{$species}/{$file}");
                         $addedFiles++;
                     }
